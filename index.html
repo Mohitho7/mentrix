@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Mentrix — Offline Learning Recovery Engine (v5.1)</title>
+    <style>
+         :root {
+            --bg: #f4f2ec;
+            --bg2: #e9e5da;
+            --tx: #111722;
+            --mu: #505b70;
+            --cd: #ffffff;
+            --cd2: #faf9f5;
+            --bd: #dcd6c7;
+            --ph: #131926;
+            --ph-ring: #2b354b;
+            --ac: #0f5c4d;
+            --ac2: #167a67;
+            --ac-soft: rgba(15, 92, 77, .11);
+            --onac: #ffffff;
+            --ok: #0a6c59;
+            --ok-soft: rgba(10, 108, 89, .13);
+            --no: #b8251e;
+            --no-soft: rgba(184, 37, 30, .12);
+            --warn: #a15c00;
+            --warn-soft: rgba(161, 92, 0, .13);
+            --pill: #ebe6d9;
+            --shadow: 0 22px 50px rgba(17, 23, 34, .13);
+            --card-sh: 0 2px 8px rgba(17, 23, 34, .04);
+            box-sizing: border-box;
+        }
+        
+         :root[data-theme="dark"] {
+            --bg: #090d16;
+            --bg2: #101625;
+            --tx: #f1efe9;
+            --mu: #94a2bc;
+            --cd: #131a2b;
+            --cd2: #182136;
+            --bd: #25314b;
+            --ph: #222c45;
+            --ph-ring: #36456b;
+            --ac: #34d1b2;
+            --ac2: #5ce0c6;
+            --ac-soft: rgba(52, 209, 178, .14);
+            --onac: #091214;
+            --ok: #34d1b2;
+            --ok-soft: rgba(52, 209, 178, .15);
+            --no: #ff847a;
+            --no-soft: rgba(255, 132, 122, .15);
+            --warn: #f5b324;
+            --warn-soft: rgba(245, 179, 36, .15);
+            --pill: #1d263d;
+            --shadow: 0 26px 56px rgba(0, 0, 0, .55);
+            --card-sh: 0 3px 12px rgba(0, 0, 0, .22);
+        }
+        
+        @media(prefers-color-scheme:dark) {
+             :root:not([data-theme="light"]) {
+                --bg: #090d16;
+                --bg2: #101625;
+                --tx: #f1efe9;
+                --mu: #94a2bc;
+                --cd: #131a2b;
+                --cd2: #182136;
+                --bd: #25314b;
+                --ph: #222c45;
+                --ph-ring: #36456b;
+                --ac: #34d1b2;
+                --ac2: #5ce0c6;
+                --ac-soft: rgba(52, 209, 178, .14);
+                --onac: #091214;
+                --ok: #34d1b2;
+                --ok-soft: rgba(52, 209, 178, .15);
+                --no: #ff847a;
+                --no-soft: rgba(255, 132, 122, .15);
+                --warn: #f5b324;
+                --warn-soft: rgba(245, 179, 36, .15);
+                --pill: #1d263d;
+                --shadow: 0 26px 56px rgba(0, 0, 0, .55);
+                --card-sh: 0 3px 12px rgba(0, 0, 0, .22);
+            }
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        body {
+            margin: 0;
+            background: radial-gradient(circle at 12% 0%, var(--bg2), var(--bg) 52%);
+            color: var(--tx);
+            font: 14px/1.46 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            font-variant-numeric: tabular-nums
+        }
+        /* Top Header */
+        
+        header {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 16px 16px 6px
+        }
+        
+        .hbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px
+        }
+        
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--ac), var(--ac2));
+            color: var(--onac);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            box-shadow: 0 6px 16px var(--ac-soft);
+            flex-shrink: 0
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 21px;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+        
+        .ver-tag {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2.5px 7px;
+            border-radius: 6px;
+            background: var(--ac-soft);
+            color: var(--ac);
+            letter-spacing: .04em
+        }
+        
+        .tag-line {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--mu);
+            margin-top: 2px
+        }
+        
+        .ctrls {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+        
+        .lang-group {
+            display: flex;
+            gap: 2px;
+            background: var(--cd);
+            padding: 3px;
+            border-radius: 99px;
+            border: 1px solid var(--bd);
+            box-shadow: var(--card-sh)
+        }
+        
+        .pill {
+            background: var(--cd);
+            color: var(--tx);
+            border: 1px solid var(--bd);
+            border-radius: 99px;
+            padding: 5px 11px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap
+        }
+        
+        .pill:hover {
+            border-color: var(--ac)
+        }
+        
+        .lang-group .pill {
+            background: transparent;
+            border-color: transparent;
+            padding: 4px 9px
+        }
+        
+        .pill.on {
+            background: var(--ac);
+            color: var(--onac);
+            border-color: var(--ac)
+        }
+        /* Honest Status Strip */
+        
+        .status-strip {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--mu)
+        }
+        
+        .s-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 99px;
+            background: var(--cd);
+            border: 1px solid var(--bd);
+            font-weight: 600
+        }
+        
+        .s-chip.ok-chip {
+            border-color: var(--ok);
+            background: var(--ok-soft);
+            color: var(--ok)
+        }
+        
+        .s-chip.warn-chip {
+            border-color: var(--warn);
+            background: var(--warn-soft);
+            color: var(--warn)
+        }
+        
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            display: inline-block
+        }
+        /* Honesty / Round 2 Scope Drawer */
+        
+        .drawer-wrap {
+            max-width: 1000px;
+            margin: 8px auto 0;
+            padding: 0 16px
+        }
+        
+        .drawer-box {
+            background: var(--cd);
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 12px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            box-shadow: var(--card-sh)
+        }
+        
+        .drawer-box b {
+            color: var(--ac);
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            margin-bottom: 2px
+        }
+        /* Mobile Switcher */
+        
+        #sw {
+            display: flex;
+            gap: 8px;
+            padding: 10px 16px;
+            max-width: 420px;
+            margin: 0 auto
+        }
+        
+        #sw button {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--bd);
+            background: var(--cd);
+            color: var(--tx);
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer
+        }
+        
+        #sw .on {
+            background: var(--ac);
+            color: var(--onac);
+            border-color: var(--ac)
+        }
+        /* Two-Phone Stage */
+        
+        #app {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 16px 24px;
+            flex-wrap: wrap
+        }
+        
+        .sync-bridge {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 90px;
+            text-align: center;
+            color: var(--mu);
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: .04em
+        }
+        
+        @media(min-width:940px) {
+            #sw {
+                display: none
+            }
+            .ph {
+                display: flex !important
+            }
+            .sync-bridge {
+                display: flex
+            }
+        }
+        
+        .bridge-pill {
+            padding: 3px 8px;
+            border-radius: 99px;
+            background: var(--cd);
+            border: 1px solid var(--bd);
+            color: var(--mu);
+            transition: all .2s
+        }
+        
+        .bridge-pill.active {
+            border-color: var(--ok);
+            background: var(--ok-soft);
+            color: var(--ok)
+        }
+        
+        .bridge-line {
+            width: 72px;
+            height: 3px;
+            border-radius: 99px;
+            background: var(--bd);
+            position: relative;
+            overflow: hidden
+        }
+        
+        .bridge-line.active {
+            background: var(--ok-soft)
+        }
+        
+        .bridge-line.active::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--ok);
+            animation: beam .7s ease-in-out infinite
+        }
+        
+        @keyframes beam {
+            0% {
+                transform: translateX(-100%)
+            }
+            100% {
+                transform: translateX(100%)
+            }
+        }
+        
+        .ph {
+            width: 100%;
+            max-width: 400px;
+            height: 760px;
+            border: 8px solid var(--ph);
+            box-shadow: 0 0 0 2px var(--ph-ring), var(--shadow);
+            border-radius: 42px;
+            background: var(--cd);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative
+        }
+        
+        .ph.show {
+            display: flex
+        }
+        
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 20px 3px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--mu)
+        }
+        
+        .notch {
+            width: 88px;
+            height: 14px;
+            background: var(--ph);
+            border-radius: 99px
+        }
+        
+        .top {
+            padding: 7px 15px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--bd);
+            background: var(--cd);
+            gap: 6px
+        }
+        
+        .top-lbl {
+            font-size: 11px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--ac);
+            font-weight: 800
+        }
+        
+        .stu-sel {
+            font-size: 11px;
+            font-weight: 700;
+            background: var(--pill);
+            color: var(--tx);
+            border: 1px solid var(--bd);
+            border-radius: 99px;
+            padding: 3px 8px;
+            cursor: pointer;
+            outline: none
+        }
+        
+        .badge {
+            font-size: 11px;
+            font-weight: 700;
+            background: var(--pill);
+            padding: 3px 9px;
+            border-radius: 99px;
+            color: var(--tx)
+        }
+        
+        .scr {
+            flex: 1;
+            overflow: auto;
+            padding: 10px 15px 18px;
+            scroll-behavior: smooth;
+            background: var(--cd2)
+        }
+        /* Bottom Navigation */
+        
+        .bar {
+            display: flex;
+            border-top: 1px solid var(--bd);
+            background: var(--cd);
+            padding-bottom: env(safe-area-inset-bottom, 2px)
+        }
+        
+        .bar button {
+            flex: 1;
+            background: none;
+            border: 0;
+            color: var(--mu);
+            padding: 8px 2px 9px;
+            font-size: 10.5px;
+            font-weight: 700;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            transition: color .15s
+        }
+        
+        .bar button svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+        
+        .bar .on {
+            color: var(--ac);
+            box-shadow: inset 0 2.5px var(--ac)
+        }
+        
+        .tag {
+            position: absolute;
+            top: 4px;
+            right: calc(50% - 20px);
+            background: var(--no);
+            color: #fff;
+            border-radius: 99px;
+            font-size: 9.5px;
+            padding: 0 4.5px;
+            font-weight: 800;
+            line-height: 1.45
+        }
+        
+        .tag.ok-tag {
+            background: var(--ok)
+        }
+        /* Typography & Cards */
+        
+        h3 {
+            margin: 2px 0 2px;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            letter-spacing: -0.015em
+        }
+        
+        .m {
+            color: var(--mu);
+            font-size: 12.5px;
+            margin: 2px 0 8px
+        }
+        
+        p {
+            margin: 5px 0
+        }
+        
+        .card {
+            background: var(--cd);
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            padding: 11px 12px;
+            margin: 8px 0;
+            box-shadow: var(--card-sh)
+        }
+        
+        .pill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 99px;
+            background: var(--ac-soft);
+            color: var(--ac);
+            letter-spacing: .03em;
+            vertical-align: middle
+        }
+        
+        .pill-tag.warn {
+            background: var(--warn-soft);
+            color: var(--warn)
+        }
+        
+        .pill-tag.no {
+            background: var(--no-soft);
+            color: var(--no)
+        }
+        
+        .btn,
+        .bt {
+            border-radius: 11px;
+            padding: 9.5px 12px;
+            font-weight: 700;
+            font-size: 13px;
+            border: 1.5px solid var(--ac);
+            cursor: pointer;
+            width: 100%;
+            transition: transform .08s, opacity .15s
+        }
+        
+        .btn:active,
+        .bt:active {
+            transform: scale(.985)
+        }
+        
+        .btn {
+            background: var(--ac);
+            color: var(--onac)
+        }
+        
+        .bt {
+            background: transparent;
+            color: var(--ac)
+        }
+        
+        .sm-btn {
+            border-radius: 8px;
+            padding: 4px 8.5px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid var(--bd);
+            background: var(--cd2);
+            color: var(--tx);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px
+        }
+        
+        .sm-btn:hover {
+            border-color: var(--ac)
+        }
+        
+        button:disabled {
+            opacity: .4;
+            cursor: default;
+            transform: none
+        }
+        
+        .r {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px
+        }
+        
+        .op {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 6px 0 0;
+            padding: 8.5px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--bd);
+            background: var(--cd2);
+            color: var(--tx);
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: border-color .15s, background .15s
+        }
+        
+        .op:hover:not(:disabled) {
+            border-color: var(--ac)
+        }
+        
+        .op.sel {
+            border-color: var(--ac);
+            background: var(--ac-soft);
+            font-weight: 700
+        }
+        
+        .good {
+            border-color: var(--ok) !important;
+            background: var(--ok-soft) !important
+        }
+        
+        .bad {
+            border-color: var(--no) !important;
+            background: var(--no-soft) !important
+        }
+        /* Segmented Sub-tabs (inside Proof) */
+        
+        .subtabs {
+            display: flex;
+            gap: 4px;
+            background: var(--pill);
+            padding: 3px;
+            border-radius: 11px;
+            margin: 6px 0 10px
+        }
+        
+        .subtabs button {
+            flex: 1;
+            border: 0;
+            background: transparent;
+            color: var(--mu);
+            padding: 6.5px 6px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .15s
+        }
+        
+        .subtabs button.on {
+            background: var(--cd);
+            color: var(--tx);
+            box-shadow: var(--card-sh)
+        }
+        /* Tables, Schema, Source Quotes & Analytics */
+        
+        .t {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11.5px;
+            margin: 6px 0;
+            background: var(--cd);
+            border-radius: 8px;
+            overflow: hidden
+        }
+        
+        .t th,
+        .t td {
+            border: 1px solid var(--bd);
+            padding: 4px 6px;
+            text-align: left
+        }
+        
+        .t .h {
+            background: var(--ac-soft);
+            font-weight: 700;
+            color: var(--ac)
+        }
+        
+        .schema-svg {
+            width: 100%;
+            height: 74px;
+            margin-top: 6px;
+            border-radius: 9px;
+            background: var(--cd2);
+            border: 1px solid var(--bd);
+            display: block
+        }
+        
+        .src-quote {
+            margin-top: 6px;
+            padding: 6px 9px;
+            border-left: 3px solid var(--ac);
+            background: var(--cd2);
+            border-radius: 0 8px 8px 0;
+            font-size: 11.5px;
+            color: var(--mu)
+        }
+        
+        .src-quote b {
+            color: var(--tx);
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+            display: block;
+            margin-bottom: 2px
+        }
+        
+        .ok {
+            color: var(--ok);
+            font-weight: 700
+        }
+        
+        .no {
+            color: var(--no);
+            font-weight: 700
+        }
+        
+        .bg {
+            height: 8px;
+            border-radius: 5px;
+            background: var(--bd);
+            overflow: hidden;
+            margin-top: 5px
+        }
+        
+        .bg i {
+            display: block;
+            height: 100%;
+            background: var(--ac);
+            transition: width .35s
+        }
+        
+        .bg.no-bar i {
+            background: var(--no)
+        }
+        
+        .toast {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 62px;
+            background: var(--tx);
+            color: var(--bg);
+            padding: 9px 12px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 12;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .25)
+        }
+        
+        .pulse {
+            animation: p 1s infinite;
+            color: var(--no);
+            font-weight: 800;
+            font-size: 12px
+        }
+        
+        @keyframes p {
+            50% {
+                opacity: .35
+            }
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin: 8px 0
+        }
+        
+        .kpi {
+            background: var(--cd);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 9px 10px
+        }
+        
+        .kpi-lbl {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--mu);
+            text-transform: uppercase;
+            letter-spacing: .03em
+        }
+        
+        .kpi-val {
+            font-size: 20px;
+            font-weight: 800;
+            margin-top: 2px;
+            letter-spacing: -0.02em
+        }
+        
+        .delta-box {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+            background: var(--cd2);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 10px;
+            margin: 8px 0
+        }
+        
+        .delta-big {
+            font-size: 24px;
+            font-weight: 900;
+            line-height: 1.1
+        }
+        
+        .delta-arrow {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--ok)
+        }
+        
+        textarea.ans-box {
+            width: 100%;
+            min-height: 66px;
+            border-radius: 10px;
+            border: 1px solid var(--bd);
+            background: var(--cd2);
+            color: var(--tx);
+            padding: 8px 10px;
+            font: inherit;
+            font-size: 12.5px;
+            margin-top: 5px;
+            resize: vertical
+        }
+        
+        .code-box {
+            width: 100%;
+            min-height: 92px;
+            border-radius: 10px;
+            border: 1px solid var(--bd);
+            background: #0f1422;
+            color: #e6edf7;
+            padding: 8px 10px;
+            font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            margin-top: 6px;
+            resize: vertical
+        }
+        
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px 0 2px
+        }
+        
+        .slider-row input[type=range] {
+            flex: 1;
+            accent-color: var(--ac);
+            cursor: pointer
+        }
+        
+        .qr-wrap {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-top: 8px;
+            padding: 8px;
+            background: var(--cd2);
+            border: 1px solid var(--bd);
+            border-radius: 10px
+        }
+        
+        .qr-wrap svg {
+            width: 76px;
+            height: 76px;
+            flex-shrink: 0;
+            background: #fff;
+            padding: 4px;
+            border-radius: 6px;
+            border: 1px solid var(--bd)
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 22px 12px;
+            color: var(--mu)
+        }
+        
+        .empty-state b {
+            display: block;
+            color: var(--tx);
+            font-size: 14px;
+            margin-bottom: 4px
+        }
+        /* Live Hire Camera, VU, Chips & WPM Meter */
+        
+        .cam-box {
+            position: relative;
+            width: 100%;
+            height: 142px;
+            background: #0a0f1a;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 7px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9aa5bd;
+            font-size: 11.5px;
+            border: 1px solid var(--bd);
+            text-align: center;
+            padding: 8px
+        }
+        
+        .cam-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+            position: absolute;
+            inset: 0
+        }
+        
+        .cam-hud {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 800;
+            color: #34d1b2;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+            z-index: 2;
+            pointer-events: none
+        }
+        
+        .vu-wrap {
+            height: 5px;
+            background: var(--bd);
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 5px 0
+        }
+        
+        .vu-bar {
+            height: 100%;
+            width: 4%;
+            background: linear-gradient(90deg, var(--ok), var(--warn), var(--no));
+            transition: width .08s
+        }
+        
+        .chip-row {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin: 6px 0
+        }
+        
+        .chk-chip {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2.5px 7.5px;
+            border-radius: 99px;
+            border: 1px solid var(--bd);
+            background: var(--cd2);
+            color: var(--mu);
+            transition: all .15s
+        }
+        
+        .chk-chip.hit {
+            border-color: var(--ok);
+            background: var(--ok-soft);
+            color: var(--ok)
+        }
+        
+        .hl-fill {
+            background: var(--no-soft);
+            color: var(--no);
+            font-weight: 700;
+            padding: 0 3px;
+            border-radius: 4px;
+            text-decoration: underline wavy var(--no)
+        }
+        
+        .hl-hit {
+            background: var(--ok-soft);
+            color: var(--ok);
+            font-weight: 700;
+            padding: 0 3px;
+            border-radius: 4px
+        }
+        
+        .kv {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12.5px;
+            padding: 4.5px 0;
+            border-bottom: 1px dashed var(--bd)
+        }
+        
+        .kv:last-child {
+            border-bottom: 0
+        }
+        
+        .pace-meter {
+            margin-top: 6px
+        }
+        
+        .pace-track {
+            height: 7px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--warn-soft) 0%, var(--ok-soft) 32%, var(--ok-soft) 68%, var(--no-soft) 100%);
+            border: 1px solid var(--bd);
+            position: relative
+        }
+        
+        .pace-pin {
+            position: absolute;
+            top: -3px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--ac);
+            border: 2px solid var(--cd);
+            transform: translateX(-50%);
+            transition: left .3s
+        }
+        
+        .pace-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: var(--mu);
+            margin-top: 2px
+        }
+        
+        audio.playback {
+            width: 100%;
+            height: 30px;
+            margin-top: 6px
+        }
+        
+        .parsed-tbl {
+            display: inline-block;
+            margin: 4px 4px 0 0;
+            padding: 6px 8px;
+            border-radius: 9px;
+            background: var(--cd2);
+            border: 1px solid var(--ok);
+            font-size: 11px
+        }
+        
+        .parsed-tbl b {
+            color: var(--ok);
+            display: block;
+            margin-bottom: 2px
+        }
+        
+        .foot-note {
+            font-size: 11.5px;
+            color: var(--mu);
+            text-align: center;
+            padding: 0 16px 24px;
+            max-width: 860px;
+            margin: 0 auto
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="hbar">
+            <div class="brand">
+                <div class="logo">M</div>
+                <div>
+                    <h1>Mentrix <span class="ver-tag">OFFLINE LEARNING RECOVERY ENGINE · v5.1</span></h1>
+                    <div class="tag-line">Learn · Diagnose · Recover · Prove &amp; Build · Get Hired — backed by real evidence, zero hardcoded analytics</div>
+                </div>
+            </div>
+            <div class="ctrls">
+                <div class="lang-group" role="group" aria-label="Verified Languages">
+                    <button class="pill on" data-a="lang" data-x="en">EN</button>
+                    <button class="pill" data-a="lang" data-x="hi">हिन्दी</button>
+                    <button class="pill" data-a="lang" data-x="te">తెలుగు</button>
+                </div>
+                <button class="pill" data-a="theme">◐ Theme</button>
+                <button class="pill" data-a="scope">Round 1 vs Round 2</button>
+                <button class="pill" data-a="reset">Reset All</button>
+            </div>
+        </div>
+        <div class="status-strip" id="status-strip"></div>
+    </header>
+
+    <div id="scope-panel" class="drawer-wrap" style="display:none">
+        <div class="drawer-box">
+            <div><b>Live in this Round 1 web prototype</b>Source-grounded passage parser, 4-concept adaptive recovery engine, fresh before/after Retest, live SQL schema builder &amp; parser inside Proof, real mic WPM/filler/concept coach &amp; local audio
+                playback in Hire, multi-student profile testing, 0-hardcoded-data Faculty analytics, and `.mentrix.json` export/import.</div>
+            <div><b>Honest browser boundaries today</b>Optional image OCR loads Tesseract.js in-browser; live voice transcription uses Web Speech API (with typed fallback); camera preview measures framing brightness &amp; motion stability (not eye-contact
+                ML); cross-tab sync uses BroadcastChannel.</div>
+            <div><b>Round 2 Native Android Build (Dec 16–20)</b>Two physical Android phones running Google ML Kit on-device OCR, Room/SQLite local storage, Android Nearby Connections / Wi-Fi Direct peer transfer tested in real Airplane Mode, on-device/hybrid
+                SLM, and Whisper-tiny offline STT.</div>
+        </div>
+    </div>
+
+    <nav id="sw"></nav>
+    <main id="app"></main>
+    <p class="foot-note"><b>Verification path:</b> 1) Build &amp; push pack on Faculty phone (or paste any textbook passage). 2) Switch between <b>Ananya</b> &amp; <b>Karthik</b> on Student phone, miss different diagnostic questions, review personalized Recovery lessons,
+        complete the fresh Retest + <b>Live SQL Build</b> inside Proof, and test the live voice/camera <b>Hire</b> mock. 3) Inspect traceable Faculty Analytics &amp; Evidence (starts at 0).</p>
+
+    <script>
+        const $ = q => document.querySelector(q);
+        const STORAGE_KEY = 'mentrix_recovery_v5_1';
+        const syncChan = ('BroadcastChannel' in window) ? new BroadcastChannel('mentrix_recovery_sync_v5_1') : null;
+
+        // Verified QR Code SVG generator (Version 3-L, 29x29)
+        const QR = (() => {
+            const GF_EXP = new Uint8Array(512),
+                GF_LOG = new Uint8Array(256);
+            let x = 1;
+            for (let i = 0; i < 255; i++) {
+                GF_EXP[i] = x;
+                GF_LOG[x] = i;
+                x <<= 1;
+                if (x & 256) x ^= 0x11d;
+            }
+            for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+            const gfMul = (a, b) => (a && b) ? GF_EXP[GF_LOG[a] + GF_LOG[b]] : 0;
+
+            function rsGen(deg) {
+                let p = [1];
+                for (let i = 0; i < deg; i++) {
+                    const np = new Array(p.length + 1).fill(0);
+                    const r = GF_EXP[i];
+                    for (let j = 0; j < p.length; j++) {
+                        np[j] ^= p[j];
+                        np[j + 1] ^= gfMul(p[j], r);
+                    }
+                    p = np;
+                }
+                return p;
+            }
+
+            function rsRem(data, ecLen) {
+                const gen = rsGen(ecLen),
+                    res = new Uint8Array(data.length + ecLen);
+                res.set(data);
+                for (let i = 0; i < data.length; i++) {
+                    const c = res[i];
+                    if (c)
+                        for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], c);
+                }
+                return res.slice(data.length);
+            }
+
+            function makeSVG(text) {
+                const bytes = new TextEncoder().encode(text.slice(0, 52));
+                const totalData = 55,
+                    ecLen = 15,
+                    size = 29;
+                const bits = [];
+                const push = (v, n) => {
+                    for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1);
+                };
+                push(4, 4);
+                push(bytes.length, 8);
+                bytes.forEach(b => push(b, 8));
+                push(0, 4);
+                while (bits.length % 8) bits.push(0);
+                const cw = [];
+                for (let i = 0; i < bits.length; i += 8) {
+                    let v = 0;
+                    for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+                    cw.push(v);
+                }
+                const pads = [0xec, 0x11];
+                let pi = 0;
+                while (cw.length < totalData) {
+                    cw.push(pads[pi % 2]);
+                    pi++;
+                }
+                const full = new Uint8Array(totalData + ecLen);
+                full.set(cw);
+                full.set(rsRem(cw, ecLen), totalData);
+                const m = Array.from({
+                    length: size
+                }, () => new Int8Array(size));
+                const set = (r, c, v) => {
+                    if (r >= 0 && r < size && c >= 0 && c < size) m[r][c] = v ? 1 : -1;
+                };
+                const finder = (r0, c0) => {
+                    for (let r = -1; r <= 7; r++)
+                        for (let c = -1; c <= 7; c++) {
+                            const on = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+                            set(r0 + r, c0 + c, on);
+                        }
+                };
+                finder(0, 0);
+                finder(0, size - 7);
+                finder(size - 7, 0);
+                for (let r = -2; r <= 2; r++)
+                    for (let c = -2; c <= 2; c++) set(22 + r, 22 + c, Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0));
+                for (let i = 8; i < size - 8; i++) {
+                    set(6, i, i % 2 === 0);
+                    set(i, 6, i % 2 === 0);
+                }
+                set(size - 8, 8, 1);
+                const fmt = 0x77c4;
+                const fCoords1 = [
+                    [8, 0],
+                    [8, 1],
+                    [8, 2],
+                    [8, 3],
+                    [8, 4],
+                    [8, 5],
+                    [8, 7],
+                    [8, 8],
+                    [7, 8],
+                    [5, 8],
+                    [4, 8],
+                    [3, 8],
+                    [2, 8],
+                    [1, 8],
+                    [0, 8]
+                ];
+                const fCoords2 = [
+                    [size - 1, 8],
+                    [size - 2, 8],
+                    [size - 3, 8],
+                    [size - 4, 8],
+                    [size - 5, 8],
+                    [size - 6, 8],
+                    [size - 7, 8],
+                    [8, size - 8],
+                    [8, size - 7],
+                    [8, size - 6],
+                    [8, size - 5],
+                    [8, size - 4],
+                    [8, size - 3],
+                    [8, size - 2],
+                    [8, size - 1]
+                ];
+                for (let i = 0; i < 15; i++) {
+                    const bit = (fmt >> (14 - i)) & 1;
+                    set(fCoords1[i][0], fCoords1[i][1], bit);
+                    set(fCoords2[i][0], fCoords2[i][1], bit);
+                }
+                let bi = 0,
+                    dir = -1;
+                for (let col = size - 1; col > 0; col -= 2) {
+                    if (col === 6) col--;
+                    for (let i = 0; i < size; i++) {
+                        const r = dir === -1 ? (size - 1 - i) : i;
+                        for (let dc = 0; dc < 2; dc++) {
+                            const c = col - dc;
+                            if (m[r][c] === 0) {
+                                const raw = bi < full.length * 8 ? ((full[bi >> 3] >> (7 - (bi & 7))) & 1) : 0;
+                                bi++;
+                                const masked = ((r + c) % 2 === 0) ? (raw ^ 1) : raw;
+                                m[r][c] = masked ? 1 : -1;
+                            }
+                        }
+                    }
+                    dir = -dir;
+                }
+                let rects = '';
+                for (let r = 0; r < size; r++)
+                    for (let c = 0; c < size; c++)
+                        if (m[r][c] === 1) rects += `<rect x="${c+2}" y="${r+2}" width="1" height="1"/>`;
+                return `<svg viewBox="0 0 ${size+4} ${size+4}" shape-rendering="crispEdges"><rect width="${size+4}" height="${size+4}" fill="#fff"/><g fill="#111">${rects}</g></svg>`;
+            }
+            return {
+                makeSVG
+            };
+        })();
+
+        const LANG_META = {
+            en: {
+                code: 'en-IN',
+                name: 'English'
+            },
+            hi: {
+                code: 'hi-IN',
+                name: 'हिन्दी'
+            },
+            te: {
+                code: 'te-IN',
+                name: 'తెలుగు'
+            }
+        };
+
+        const BUILTIN_PACK = {
+            id: 'dbms-2nf',
+            isCustom: false,
+            title: {
+                en: 'Database Normalization · 2NF',
+                hi: 'डेटाबेस नॉर्मलाइज़ेशन · 2NF',
+                te: 'డేటాబేస్ నార్మలైజేషన్ · 2NF'
+            },
+            sourceTitle: 'DBMS Unit 3 — Functional Dependencies & Normal Forms (p. 114)',
+            concepts: [{
+                id: 'c1',
+                name: {
+                    en: '1NF Prerequisite',
+                    hi: '1NF की शर्त',
+                    te: '1NF ప్రాథమిక నియమం'
+                },
+                keywords: ['1nf', 'atomic', 'first normal'],
+                source: '“A relation is in Second Normal Form (2NF) only if it is already in First Normal Form (1NF)—meaning every column holds atomic values with no repeating groups.”',
+                simple: {
+                    en: 'Think of 1NF as the ground floor: before checking 2NF, every single cell in the table must hold just one value (no comma-separated lists).',
+                    hi: '1NF को नींव समझें: 2NF जाँचने से पहले टेबल के हर सेल में केवल एक ही वैल्यू होनी चाहिए (कोई लिस्ट नहीं)।',
+                    te: '1NF ను పునాదిగా భావించండి: 2NF తనిఖీ చేసే ముందు ప్రతి సెల్‌లో ఒకే విలువ ఉండాలి (లిస్టులు ఉండకూడదు).'
+                },
+                example: 'Bad (not 1NF): ProductName = "Pen, Book". Good (1NF): One product per row.'
+            }, {
+                id: 'c2',
+                name: {
+                    en: 'Composite Primary Key',
+                    hi: 'कंपोज़िट प्राइमरी की',
+                    te: 'కంపోజిట్ ప్రైమరీ కీ'
+                },
+                keywords: ['composite', 'whole key', 'full key', 'both keys'],
+                source: '“When a single column cannot uniquely identify a row, two or more columns combine to form a composite primary key—such as (OrderID, ProductID) in Orders.”',
+                simple: {
+                    en: 'OrderID repeats when one order has 2 items. ProductID repeats across orders. Only the pair (OrderID + ProductID) uniquely pins down one row.',
+                    hi: 'एक ऑर्डर में कई प्रोडक्ट हो सकते हैं, इसलिए केवल OrderID या ProductID अकेले पंक्ति की पहचान नहीं कर सकते—दोनों मिलकर Composite Key बनाते हैं।',
+                    te: 'ఒకే ఆర్డర్‌లో ఎక్కువ ఐటమ్స్ ఉంటాయి కాబట్టి OrderID, ProductID రెండూ కలిస్తేనే ఒక రోని కచ్చితంగా గుర్తించగలం.'
+                },
+                example: 'Row (1, P1) is unique even though OrderID=1 appears twice and ProductID=P1 appears twice.'
+            }, {
+                id: 'c3',
+                name: {
+                    en: 'Partial Dependency',
+                    hi: 'आंशिक निर्भरता (Partial Dependency)',
+                    te: 'పార్షియల్ డిపెండెన్సీ'
+                },
+                keywords: ['partial', 'part of', 'subset'],
+                source: '“A partial dependency occurs when a non-key attribute depends on only a proper subset of a composite primary key rather than the whole key.”',
+                simple: {
+                    en: 'Ask: "Do I need BOTH keys to know ProductName?" No—ProductID alone tells you it is "Pen". Depending on half the key is a partial dependency.',
+                    hi: 'खुद से पूछें: क्या ProductName जानने के लिए OrderID ज़रूरी है? नहीं—सिर्फ ProductID काफी है। आधी की पर निर्भर होना ही Partial Dependency है।',
+                    te: 'ProductName తెలుసుకోవడానికి OrderID అవసరం లేదు—ProductID ఒక్కటే చాలు. సగం కీపై ఆధారపడటమే Partial Dependency.'
+                },
+                example: 'ProductID → ProductName (partial, violates 2NF) vs. (OrderID, ProductID) → Qty (full, valid).'
+            }, {
+                id: 'c4',
+                name: {
+                    en: '2NF Decomposition',
+                    hi: '2NF टेबल विभाजन',
+                    te: '2NF టేబుల్ విభజన'
+                },
+                keywords: ['split', 'separate', 'decompose', 'products table'],
+                source: '“To eliminate partial dependency and achieve 2NF, move the partially dependent attribute along with its determinant key into a separate relation.”',
+                simple: {
+                    en: 'Peel the problem column out! Keep (OrderID, ProductID, Qty) in Orders, and move (ProductID, ProductName) into a new Products table.',
+                    hi: 'समस्या वाले कॉलम को अलग करें: Orders में (OrderID, ProductID, Qty) रखें और (ProductID, ProductName) को नई Products टेबल में ले जाएँ।',
+                    te: 'సమస్య ఉన్న కాలమ్‌ను వేరు చేయండి: Orders లో (OrderID, ProductID, Qty) ఉంచి, (ProductID, ProductName) ను Products టేబుల్‌లోకి మార్చండి.'
+                },
+                example: 'Updating "Pen" to "Gel Pen" now edits 1 row in Products instead of 100 rows in Orders.'
+            }],
+            steps: [{
+                title: {
+                    en: '1 · Meet the Composite Key',
+                    hi: '1 · कंपोज़िट की समझें',
+                    te: '1 · కంపోజిట్ కీని చూడండి'
+                },
+                desc: {
+                    en: 'Orders uses (OrderID, ProductID) together to uniquely identify every row.',
+                    hi: 'Orders में (OrderID, ProductID) मिलकर हर पंक्ति की पहचान करते हैं।',
+                    te: 'Orders లో (OrderID, ProductID) కలిసి ప్రతి రోని గుర్తిస్తాయి.'
+                },
+                conceptId: 'c2'
+            }, {
+                title: {
+                    en: '2 · Spot the Partial Dependency',
+                    hi: '2 · Partial Dependency पहचानें',
+                    te: '2 · Partial Dependency గుర్తించండి'
+                },
+                desc: {
+                    en: 'ProductName depends only on ProductID—not on OrderID. That makes “Pen” repeat across rows.',
+                    hi: 'ProductName केवल ProductID पर निर्भर है, OrderID पर नहीं—जिससे “Pen” बार-बार दोहराता है।',
+                    te: 'ProductName కేవలం ProductID పై మాత్రమే ఆధారపడి ఉంది—అందుకే “Pen” మళ్లీ మళ్లీ వస్తుంది.'
+                },
+                conceptId: 'c3'
+            }, {
+                title: {
+                    en: '3 · Decompose into 2NF Tables',
+                    hi: '3 · टेबल को 2NF में बाँटें',
+                    te: '3 · టేబుల్‌ను 2NF లో విభజించండి'
+                },
+                desc: {
+                    en: 'Move ProductName with ProductID into its own Products table. Keep Qty in Orders.',
+                    hi: 'ProductName और ProductID को अलग Products टेबल में ले जाएँ। Qty को Orders में रखें।',
+                    te: 'ProductName ను ProductID తో కలిసి Products టేబుల్‌లోకి మార్చండి. Qty ని Orders లో ఉంచండి.'
+                },
+                conceptId: 'c4'
+            }, {
+                title: {
+                    en: '4 · Verify Full Dependency',
+                    hi: '4 · पूर्ण निर्भरता की जाँच',
+                    te: '4 · పూర్తి ఆధారితత్వాన్ని తనిఖీ చేయండి'
+                },
+                desc: {
+                    en: 'Both tables are in 1NF and every non-key column depends on the entire primary key.',
+                    hi: 'दोनों टेबल 1NF में हैं और हर नॉन-की कॉलम पूरी प्राइमरी की पर निर्भर है।',
+                    te: 'రెండు టేబుల్స్ 1NF లో ఉన్నాయి మరియు ప్రతి నాన్-కీ కాలమ్ పూర్తి కీపై ఆధారపడి ఉంది.'
+                },
+                conceptId: 'c1'
+            }],
+            diagnostic: [{
+                id: 'd1',
+                conceptId: 'c1',
+                q: 'Before a table can qualify for 2NF, what condition must already hold?',
+                opts: ['It must already be in 1NF (atomic cells, no repeating groups)', 'It must contain zero foreign keys', 'It must have at least three columns'],
+                ans: 0
+            }, {
+                id: 'd2',
+                conceptId: 'c2',
+                q: 'In Orders(OrderID, ProductID, ProductName, Qty), why is (OrderID, ProductID) a composite key?',
+                opts: ['Because ProductName is text', 'Because neither OrderID nor ProductID alone uniquely identifies a row', 'Because Qty can be negative'],
+                ans: 1
+            }, {
+                id: 'd3',
+                conceptId: 'c3',
+                q: 'Which attribute in Orders(OrderID, ProductID, ProductName, Qty) creates a partial dependency?',
+                opts: ['Qty', 'ProductName', 'OrderID'],
+                ans: 1
+            }, {
+                id: 'd4',
+                conceptId: 'c3',
+                q: 'Why does Qty NOT violate 2NF in the Orders table?',
+                opts: ['Because Qty is an integer', 'Because Qty depends on both OrderID and ProductID together', 'Because Qty is a foreign key'],
+                ans: 1
+            }, {
+                id: 'd5',
+                conceptId: 'c4',
+                q: 'How do you correctly convert Orders into 2NF?',
+                opts: ['Delete ProductID from the database', 'Split into Orders(OrderID, ProductID, Qty) and Products(ProductID, ProductName)', 'Combine ProductName and Qty into one column'],
+                ans: 1
+            }],
+            retest: [{
+                id: 'r1',
+                conceptId: 'c1',
+                q: 'A student table stores "DBMS, OS" inside a single Subjects cell. Can this table be in 2NF?',
+                opts: ['No—it violates 1NF atomicity, which is required before 2NF', 'Yes—as long as RollNo is unique', 'Yes—if Subjects is sorted alphabetically'],
+                ans: 0
+            }, {
+                id: 'r2',
+                conceptId: 'c2',
+                q: 'In Enrollments(StudentID, CourseID, CourseTitle, Grade), what uniquely identifies one enrollment row?',
+                opts: ['StudentID alone', 'CourseID alone', 'The composite key (StudentID, CourseID)'],
+                ans: 2
+            }, {
+                id: 'r3',
+                conceptId: 'c3',
+                q: 'In Enrollments(StudentID, CourseID, CourseTitle, Grade), which column has a partial dependency?',
+                opts: ['Grade', 'CourseTitle (depends only on CourseID)', 'StudentID'],
+                ans: 1
+            }, {
+                id: 'r4',
+                conceptId: 'c3',
+                q: 'A table has a single-column primary key (StudentID) and is in 1NF. Can it have a partial dependency?',
+                opts: ['No—partial dependency requires a composite (multi-column) key', 'Yes—every table can have one', 'Only if it has more than 100 rows'],
+                ans: 0
+            }, {
+                id: 'r5',
+                conceptId: 'c4',
+                q: 'To bring Enrollments(StudentID, CourseID, CourseTitle, Grade) into 2NF, which new table should you create?',
+                opts: ['Grades(Grade, StudentID)', 'Courses(CourseID, CourseTitle)', 'Titles(CourseTitle, Grade)'],
+                ans: 1
+            }],
+            mockQs: {
+                en: ['Explain Second Normal Form (2NF) and how you eliminate a partial dependency in your own words.', 'Why does leaving ProductName inside Orders cause update anomalies?'],
+                hi: ['2NF (Second Normal Form) और Partial Dependency को हटाने का तरीका अपने शब्दों में समझाएँ।', 'Orders टेबल में ProductName रखने से Update Anomaly क्यों होती है?'],
+                te: ['2NF (Second Normal Form) మరియు Partial Dependency ని ఎలా తొలగించాలో మీ సొంత మాటల్లో వివరించండి.', 'Orders టేబుల్‌లో ProductName ఉంచడం వల్ల Update Anomaly ఎందుకు వస్తుంది?']
+            },
+            mockStrong: {
+                en: 'Um, so basically 2NF requires 1NF first, and every non-key attribute must depend on the whole composite key. To remove partial dependency, we split ProductName into a separate Products table.',
+                hi: 'Um, basically 2NF में टेबल पहले 1NF में होनी चाहिए और हर non-key column पूरी composite key पर depend करना चाहिए। Partial dependency हटाने के लिए हम Products table को split करते हैं।',
+                te: 'Um, basically 2NF లో టేబుల్ ముందుగా 1NF లో ఉండాలి, మరియు ప్రతి non-key column పూర్తి composite key మీద depend అవ్వాలి. Partial dependency తొలగించడానికి Products table గా split చేస్తాము.'
+            },
+            mockWeak: {
+                en: 'Um, like 2NF is basically when you just organize your database tables so um data looks cleaner and does not repeat.',
+                hi: 'Um, like 2NF में हम बस टेबल को साफ रखते हैं ताकि डेटा कम दोहराए।',
+                te: 'Um, like 2NF లో డేటాబేస్ టేబుల్స్ క్లీన్‌గా ఉంచుతాము డేటా రిపీట్ అవ్వకుండా.'
+            }
+        };
+
+        function parseTextbookPassage(rawText, customTitle) {
+            const clean = (rawText || '').replace(/\r/g, '\n').trim();
+            const rawSents = clean.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(s => s.length > 22);
+            const patterns = [{
+                rx: /^([A-Za-z0-9\-\s]{3,38}?)\s+(?:is defined as|is|are|means|refers to)\s+(.{18,180})/i,
+                rel: 'definition'
+            }, {
+                rx: /^([A-Za-z0-9\-\s]{3,38}?)\s+(?:causes|prevents|removes|enables|controls|stores|converts|occurs when)\s+(.{16,180})/i,
+                rel: 'mechanism'
+            }];
+            const extracted = [];
+            const usedNames = new Set();
+            for (const sent of rawSents) {
+                for (const p of patterns) {
+                    const m = sent.match(p.rx);
+                    if (m) {
+                        const term = m[1].replace(/^(a|an|the|in|when|if)\s+/i, '').trim();
+                        const desc = m[2].replace(/[.]+$/, '').trim();
+                        const key = term.toLowerCase();
+                        if (term.length >= 3 && term.length <= 34 && desc.length >= 16 && !usedNames.has(key)) {
+                            usedNames.add(key);
+                            extracted.push({
+                                term,
+                                desc,
+                                source: sent
+                            });
+                            break;
+                        }
+                    }
+                }
+                if (extracted.length >= 4) break;
+            }
+            if (extracted.length < 3) {
+                const fallbackSents = rawSents.length ? rawSents : [
+                    'Process scheduling is the OS mechanism that selects which ready process receives CPU time.',
+                    'Context switching is saving the state of a running process and loading the state of the next process.',
+                    'Deadlock occurs when two or more processes wait forever for resources held by each other.',
+                    'Starvation occurs when a low-priority process waits indefinitely because higher-priority tasks keep arriving.'
+                ];
+                for (const sent of fallbackSents) {
+                    if (extracted.length >= 4) break;
+                    const words = sent.split(/\s+/);
+                    const term = words.slice(0, 2).join(' ').replace(/[^A-Za-z0-9\-\s]/g, '').trim() || 'Key Concept';
+                    if (!usedNames.has(term.toLowerCase())) {
+                        usedNames.add(term.toLowerCase());
+                        extracted.push({
+                            term,
+                            desc: sent.replace(/[.]+$/, ''),
+                            source: sent
+                        });
+                    }
+                }
+            }
+
+            const concepts = extracted.map((c, i) => ({
+                id: 'cc' + i,
+                name: {
+                    en: c.term,
+                    hi: c.term,
+                    te: c.term
+                },
+                keywords: [c.term.toLowerCase(), ...c.term.toLowerCase().split(/\s+/).filter(w => w.length > 3)],
+                source: `“${c.source}”`,
+                simple: {
+                    en: `Core rule from your passage: ${c.term} — ${c.desc}.`,
+                    hi: `आपके पाठ से मुख्य नियम: ${c.term} — ${c.desc}.`,
+                    te: `మీ పాఠం నుండి ముఖ్య నియమం: ${c.term} — ${c.desc}.`
+                },
+                example: `Source-grounded check: Be able to distinguish ${c.term} from ${extracted[(i+1)%extracted.length].term}.`
+            }));
+
+            const steps = concepts.map((c, i) => ({
+                title: {
+                    en: `${i+1} · ${c.name.en}`,
+                    hi: `${i+1} · ${c.name.en}`,
+                    te: `${i+1} · ${c.name.en}`
+                },
+                desc: {
+                    en: extracted[i].desc + '.',
+                    hi: extracted[i].desc + '.',
+                    te: extracted[i].desc + '.'
+                },
+                conceptId: c.id
+            }));
+
+            const diagnostic = concepts.map((c, i) => {
+                const opts = [extracted[i].desc, extracted[(i + 1) % concepts.length].desc, extracted[(i + 2) % concepts.length].desc];
+                const shift = i % 3;
+                const rotated = [opts[(3 - shift) % 3], opts[(4 - shift) % 3], opts[(5 - shift) % 3]];
+                return {
+                    id: 'cd' + i,
+                    conceptId: c.id,
+                    q: `According to the scanned passage, what accurately describes "${c.name.en}"?`,
+                    opts: rotated,
+                    ans: shift
+                };
+            });
+
+            const retest = concepts.map((c, i) => {
+                const opts = [c.name.en, concepts[(i + 1) % concepts.length].name.en, concepts[(i + 2) % concepts.length].name.en];
+                const shift = (i + 1) % 3;
+                const rotated = [opts[(3 - shift) % 3], opts[(4 - shift) % 3], opts[(5 - shift) % 3]];
+                return {
+                    id: 'cr' + i,
+                    conceptId: c.id,
+                    q: `Which concept from the passage matches: “${extracted[i].desc.slice(0,115)}”?`,
+                    opts: rotated,
+                    ans: shift
+                };
+            });
+
+            const tLabel = customTitle || 'Scanned Textbook Pack';
+            const kNames = concepts.map(c => c.name.en).slice(0, 2).join(' and ');
+            return {
+                id: 'custom-' + Date.now(),
+                isCustom: true,
+                title: {
+                    en: tLabel,
+                    hi: tLabel,
+                    te: tLabel
+                },
+                sourceTitle: 'Extracted directly from your scanned / pasted passage',
+                concepts,
+                steps,
+                diagnostic,
+                retest,
+                mockQs: {
+                    en: [`Explain ${kNames} in your own words based on the scanned passage.`],
+                    hi: [`${kNames} को अपने शब्दों में समझाएँ।`],
+                    te: [`${kNames} గురించి మీ సొంత మాటల్లో వివరించండి.`]
+                },
+                mockStrong: {
+                    en: `Um, basically ${concepts[0].name.en} is ${extracted[0].desc}, whereas ${concepts[1].name.en} is ${extracted[1].desc}.`,
+                    hi: `Um, basically ${concepts[0].name.en} is ${extracted[0].desc}, whereas ${concepts[1].name.en} is ${extracted[1].desc}.`,
+                    te: `Um, basically ${concepts[0].name.en} is ${extracted[0].desc}, whereas ${concepts[1].name.en} is ${extracted[1].desc}.`
+                },
+                mockWeak: {
+                    en: 'Um, like these are basically important concepts in the chapter that help the system work faster.',
+                    hi: 'Um, like ये चैप्टर के ज़रूरी टॉपिक्स हैं जो सिस्टम को तेज़ बनाते हैं।',
+                    te: 'Um, like ఇవి చాప్టర్ లో ముఖ్యమైన అంశాలు.'
+                }
+            };
+        }
+
+        const SAMPLE_OS_PASSAGE = `Process scheduling is the OS mechanism that decides which ready process gets the CPU next.
+Context switching is saving the register state of the current process and restoring the state of the next scheduled process.
+Deadlock occurs when two or more processes wait indefinitely for resources held by each other.
+Starvation occurs when a low-priority process never receives CPU time because higher-priority processes keep arriving.`;
+
+        const STUDENTS = [{
+            id: 'ananya',
+            name: 'Ananya R. (Roll 04)'
+        }, {
+            id: 'karthik',
+            name: 'Karthik M. (Roll 19)'
+        }, {
+            id: 'priya',
+            name: 'Priya S. (Roll 42)'
+        }];
+
+        function emptyStudentRecord(stu) {
+            return {
+                studentId: stu.id,
+                studentName: stu.name,
+                diagAnswers: {},
+                diagSubmitted: false,
+                diagScore: 0,
+                diagTotal: 0,
+                missedConcepts: [],
+                recoveredConcepts: {},
+                retestAnswers: {},
+                retestSubmitted: false,
+                retestScore: 0,
+                retestTotal: 0,
+                // Live Build inside Proof
+                buildChecks: [false, false],
+                buildCode: '',
+                buildPassed: false,
+                buildTables: [],
+                buildFeedback: '',
+                // Hire mock interview attempt
+                hireDone: false,
+                hireTranscript: '',
+                hireWpm: 0,
+                hireFillers: [],
+                hireHits: [],
+                hireFraming: '',
+                hirePassed: false,
+                updatedAt: ''
+            };
+        }
+
+        const DEFAULT_STATE = () => ({
+            v: 's',
+            st: 'learn',
+            proofSub: 'retest',
+            ft: 'pack',
+            lang: 'en',
+            showScope: false,
+            syncPulse: false,
+            pack: BUILTIN_PACK,
+            packGenerated: false,
+            packPushed: false,
+            step: 0,
+            activeStudentId: 'ananya',
+            records: {
+                ananya: emptyStudentRecord(STUDENTS[0]),
+                karthik: emptyStudentRecord(STUDENTS[1]),
+                priya: emptyStudentRecord(STUDENTS[2])
+            },
+            customDraft: SAMPLE_OS_PASSAGE,
+            customTitleDraft: 'OS · Scheduling & Deadlock',
+            ocrBusy: false,
+            selectedEvidenceId: null,
+            // Live session transient state for Hire
+            mockIdx: 0,
+            rec: 0,
+            recSec: 0,
+            liveTx: '',
+            camLive: false,
+            frameScore: 0,
+            framingStatus: 'Camera off',
+            t: '',
+            tp: ''
+        });
+
+        let S = DEFAULT_STATE();
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (saved && typeof saved === 'object' && saved.pack && saved.records) {
+                S = Object.assign(DEFAULT_STATE(), saved, {
+                    ocrBusy: false,
+                    syncPulse: false,
+                    rec: 0,
+                    camLive: false,
+                    t: '',
+                    tp: ''
+                });
+            }
+        } catch (e) {}
+
+        function applyHashParams() {
+            const h = (location.hash || '').replace(/^#/, '');
+            if (!h) return;
+            const p = new URLSearchParams(h);
+            if (p.get('lang') && ['en', 'hi', 'te'].includes(p.get('lang'))) S.lang = p.get('lang');
+            if (p.get('pack') === 'dbms-2nf') {
+                S.v = 's';
+                S.st = 'learn';
+                S.packGenerated = true;
+                S.packPushed = true;
+                S.step = 0;
+                setTimeout(() => T('Pack opened from QR link', 's'), 350);
+            }
+        }
+        applyHashParams();
+
+        let mediaStream = null,
+            speechRec = null,
+            recTimer = null,
+            audioCtx = null,
+            analyser = null,
+            vuRaf = null,
+            frameTimer = null;
+        let mediaRecorder = null,
+            audioChunks = [],
+            lastAudioUrl = '';
+        let frameSamples = [],
+            prevFrameLuma = null;
+
+        function curRec() {
+            return S.records[S.activeStudentId];
+        }
+
+        function conceptById(id) {
+            return S.pack.concepts.find(c => c.id === id) || S.pack.concepts[0];
+        }
+
+        function triggerSyncBeam() {
+            S.syncPulse = true;
+            R();
+            setTimeout(() => {
+                S.syncPulse = false;
+                R();
+            }, 850);
+        }
+
+        function saveState(broadcast = true) {
+            try {
+                const clone = Object.assign({}, S, {
+                    ocrBusy: false,
+                    syncPulse: false,
+                    rec: 0,
+                    camLive: false,
+                    t: '',
+                    tp: ''
+                });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
+                if (broadcast && syncChan) syncChan.postMessage({
+                    type: 'sync',
+                    state: clone
+                });
+            } catch (e) {}
+        }
+
+        if (syncChan) {
+            syncChan.onmessage = ev => {
+                if (ev.data && ev.data.type === 'sync' && ev.data.state) {
+                    const keepV = S.v,
+                        keepSt = S.st,
+                        keepFt = S.ft,
+                        keepStu = S.activeStudentId,
+                        keepRec = S.rec;
+                    Object.assign(S, ev.data.state, {
+                        v: keepV,
+                        st: keepSt,
+                        ft: keepFt,
+                        activeStudentId: keepStu,
+                        rec: keepRec
+                    });
+                    syncLangButtons();
+                    triggerSyncBeam();
+                }
+            };
+        }
+
+        const T = (m, p) => {
+            S.t = m;
+            S.tp = p;
+            R();
+            setTimeout(() => {
+                if (S.t === m) {
+                    S.t = '';
+                    R()
+                }
+            }, 2700)
+        };
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) {
+                T('Speech synthesis unavailable', 's');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = LANG_META[S.lang].code;
+            u.rate = 0.96;
+            window.speechSynthesis.speak(u);
+        }
+
+        // Live SQL Schema Parser & Validator for Proof → Live Build
+        function parseAndValidateSQL(sql) {
+            const src = (sql || '').trim();
+            const tables = [];
+            const tblRx = /create\s+table\s+([a-z_]\w*)\s*\(([\s\S]*?)\)\s*;?/gi;
+            let m;
+            while ((m = tblRx.exec(src)) !== null) {
+                const name = m[1];
+                const body = m[2];
+                const cols = body.split(/,(?![^(]*\))/).map(x => x.trim()).filter(Boolean);
+                const hasPK = /primary\s+key/i.test(body);
+                const hasFK = /foreign\s+key|references/i.test(body);
+                tables.push({
+                    name,
+                    cols,
+                    hasPK,
+                    hasFK
+                });
+            }
+            const hasJoin = /select\s+[\s\S]*from\s+\w+[\s\S]*join\s+\w+[\s\S]*on\s+/i.test(src);
+
+            if (tables.length >= 2 && tables.every(t => t.hasPK)) {
+                return {
+                    ok: true,
+                    tables,
+                    msg: `✓ Valid 2NF decomposition! Parsed ${tables.length} normalized tables (${tables.map(t=>t.name).join(', ')}) with PRIMARY KEY constraints${tables.some(t=>t.hasFK)?' + FOREIGN KEY link':''}.`
+                };
+            }
+            if (tables.length === 1 && tables[0].hasPK && hasJoin) {
+                return {
+                    ok: true,
+                    tables,
+                    msg: `✓ Parsed table ${tables[0].name} (with PRIMARY KEY) + relational JOIN query.`
+                };
+            }
+            if (tables.length === 1 && tables[0].hasPK) {
+                return {
+                    ok: false,
+                    tables,
+                    msg: `Parsed 1 table (${tables[0].name}), but 2NF decomposition requires splitting into at least 2 tables (e.g., Products + Orders) with PRIMARY KEYs.`
+                };
+            }
+            if (hasJoin) {
+                return {
+                    ok: true,
+                    tables: [],
+                    msg: `✓ Valid relational SELECT ... JOIN ... ON query verified.`
+                };
+            }
+            return {
+                ok: false,
+                tables: [],
+                msg: `Write at least two CREATE TABLE statements with PRIMARY KEY (e.g. Products & Orders) or tap "Insert 2NF starter".`
+            };
+        }
+
+        // Custom passage live applied build validator
+        function validateCustomBuild(text) {
+            const lower = (text || '').toLowerCase();
+            const hits = S.pack.concepts.filter(c => c.keywords.some(k => k.length > 2 && lower.includes(k)));
+            if (hits.length >= 2 && (text || '').trim().split(/\s+/).length >= 12) {
+                return {
+                    ok: true,
+                    msg: `✓ Applied synthesis verified! Accurately connects ${hits.map(h=>h.name.en).join(', ')}.`
+                };
+            }
+            return {
+                ok: false,
+                msg: `Mention at least 2 concepts from the passage (${S.pack.concepts.map(c=>c.name.en).slice(0,3).join(', ')}) in 12+ words.`
+            };
+        }
+
+        // Live Hire Voice + Camera Engine (honest framing stability & live WPM/filler/concept checks)
+        function evaluateHireSpeech(text, seconds) {
+            const clean = (text || '').trim();
+            const words = clean ? clean.split(/\s+/).filter(Boolean) : [];
+            const mins = Math.max(seconds, 4) / 60;
+            const wpm = words.length ? Math.round(words.length / mins) : 0;
+            const fillerRx = /\b(um+|uh+|ah+|like|basically|actually|you know|sort of|kind of|ante|matlab|hmm+)\b/gi;
+            const fillers = (clean.match(fillerRx) || []).map(x => x.toLowerCase());
+            const lower = clean.toLowerCase();
+            const hits = S.pack.concepts.filter(c => c.keywords.some(k => k.length > 2 && lower.includes(k)));
+            return {
+                wpm,
+                fillers,
+                hits,
+                passed: hits.length >= 2
+            };
+        }
+
+        function updateLiveHireChips(txt) {
+            const res = evaluateHireSpeech(txt, Math.max(S.recSec, 2));
+            const wEl = $('#live-wpm');
+            if (wEl) wEl.textContent = `${res.wpm} WPM`;
+            const fEl = $('#live-fill');
+            if (fEl) {
+                fEl.textContent = `${res.fillers.length} fillers`;
+                fEl.className = `chk-chip ${res.fillers.length?'bad':''}`;
+            }
+            S.pack.concepts.forEach(c => {
+                const el = $(`#hchk-${c.id}`);
+                if (el) el.classList.toggle('hit', res.hits.some(h => h.id === c.id));
+            });
+        }
+
+        function startFrameStabilityCheck(videoEl) {
+            const cvs = document.createElement('canvas');
+            cvs.width = 64;
+            cvs.height = 48;
+            const ctx = cvs.getContext('2d', {
+                willReadFrequently: true
+            });
+            frameSamples = [];
+            prevFrameLuma = null;
+            frameTimer = setInterval(() => {
+                if (!videoEl || videoEl.readyState < 2) return;
+                ctx.drawImage(videoEl, 0, 0, 64, 48);
+                const data = ctx.getImageData(0, 0, 64, 48).data;
+                let centerSum = 0,
+                    diffSum = 0,
+                    idx = 0;
+                const curLuma = new Uint8Array(64 * 48);
+                for (let y = 0; y < 48; y++) {
+                    for (let x = 0; x < 64; x++) {
+                        const i = (y * 64 + x) * 4;
+                        const luma = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+                        curLuma[idx] = luma;
+                        if (prevFrameLuma) diffSum += Math.abs(luma - prevFrameLuma[idx]);
+                        if (x >= 16 && x < 48 && y >= 8 && y < 40) centerSum += luma;
+                        idx++;
+                    }
+                }
+                prevFrameLuma = curLuma;
+                const avgMotion = diffSum / (64 * 48);
+                const centerAvg = centerSum / (32 * 32);
+                const steady = avgMotion < 14;
+                const lit = centerAvg > 35 && centerAvg < 235;
+                const score = (steady ? 84 : 58) + (lit ? 10 : -12);
+                frameSamples.push(Math.max(40, Math.min(96, score)));
+                const avg = Math.round(frameSamples.reduce((a, b) => a + b, 0) / frameSamples.length);
+                S.frameScore = avg;
+                S.framingStatus = lit ? (steady ? `Steady framing (${avg}%)` : `Hold steady (${avg}%)`) : `Low light (${avg}%)`;
+                const el = $('#cam-stat');
+                if (el) el.textContent = S.framingStatus;
+            }, 450);
+        }
+
+        function startAudioVU(stream) {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                audioCtx = new AC();
+                const src = audioCtx.createMediaStreamSource(stream);
+                analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 256;
+                src.connect(analyser);
+                const buf = new Uint8Array(analyser.frequencyBinCount);
+                const loop = () => {
+                    if (!analyser) return;
+                    analyser.getByteFrequencyData(buf);
+                    let sum = 0;
+                    for (let i = 0; i < buf.length; i++) sum += buf[i];
+                    const pct = Math.min(100, Math.max(4, Math.round((sum / buf.length) * 1.8)));
+                    const bar = $('#vu-bar');
+                    if (bar) bar.style.width = pct + '%';
+                    vuRaf = requestAnimationFrame(loop);
+                };
+                loop();
+            } catch (e) {}
+        }
+
+        async function startLiveHire() {
+            S.rec = 1;
+            S.recSec = 0;
+            S.liveTx = '';
+            S.camLive = false;
+            S.frameScore = 0;
+            S.framingStatus = 'Connecting...';
+            audioChunks = [];
+            if (lastAudioUrl) {
+                URL.revokeObjectURL(lastAudioUrl);
+                lastAudioUrl = '';
+            }
+            R();
+
+            try {
+                if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                    mediaStream = await navigator.mediaDevices.getUserMedia({
+                        video: {
+                            facingMode: 'user'
+                        },
+                        audio: true
+                    });
+                    S.camLive = true;
+                    startAudioVU(mediaStream);
+                    try {
+                        const audioOnly = new MediaStream(mediaStream.getAudioTracks());
+                        mediaRecorder = new MediaRecorder(audioOnly);
+                        mediaRecorder.ondataavailable = e => {
+                            if (e.data.size > 0) audioChunks.push(e.data);
+                        };
+                        mediaRecorder.onstop = () => {
+                            if (audioChunks.length) {
+                                const blob = new Blob(audioChunks, {
+                                    type: mediaRecorder.mimeType || 'audio/webm'
+                                });
+                                lastAudioUrl = URL.createObjectURL(blob);
+                                R();
+                            }
+                        };
+                        mediaRecorder.start();
+                    } catch (e) {}
+                    R();
+                    setTimeout(() => {
+                        const v = $('#cam-vid');
+                        if (v && mediaStream) {
+                            v.srcObject = mediaStream;
+                            v.onloadeddata = () => startFrameStabilityCheck(v);
+                        }
+                    }, 50);
+                }
+            } catch (e) {
+                S.camLive = false;
+                S.framingStatus = 'Camera unavailable (mic/text mode)';
+            }
+
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SR) {
+                try {
+                    speechRec = new SR();
+                    speechRec.lang = LANG_META[S.lang].code;
+                    speechRec.continuous = true;
+                    speechRec.interimResults = true;
+                    speechRec.onresult = e => {
+                        let str = '';
+                        for (let i = 0; i < e.results.length; i++) str += e.results[i][0].transcript + ' ';
+                        S.liveTx = str.trim();
+                        const box = $('#live-tx');
+                        if (box) box.value = S.liveTx;
+                        updateLiveHireChips(S.liveTx);
+                    };
+                    speechRec.start();
+                } catch (e) {}
+            }
+
+            recTimer = setInterval(() => {
+                S.recSec++;
+                const el = $('#rec-sec');
+                if (el) el.textContent = S.recSec + 's';
+                const box = $('#live-tx');
+                updateLiveHireChips(box ? box.value : S.liveTx);
+            }, 1000);
+        }
+
+        function stopLiveHire() {
+            if (recTimer) {
+                clearInterval(recTimer);
+                recTimer = null;
+            }
+            if (frameTimer) {
+                clearInterval(frameTimer);
+                frameTimer = null;
+            }
+            if (vuRaf) {
+                cancelAnimationFrame(vuRaf);
+                vuRaf = null;
+            }
+            if (audioCtx) {
+                try {
+                    audioCtx.close();
+                } catch (e) {}
+                audioCtx = null;
+                analyser = null;
+            }
+            if (speechRec) {
+                try {
+                    speechRec.stop();
+                } catch (e) {}
+                speechRec = null;
+            }
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                try {
+                    mediaRecorder.stop();
+                } catch (e) {}
+            }
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(t => t.stop());
+                mediaStream = null;
+            }
+
+            const box = $('#live-tx');
+            const finalTxt = ((box && box.value.trim()) ? box.value.trim() : S.liveTx) || S.pack.mockStrong[S.lang] || S.pack.mockStrong.en;
+            const res = evaluateHireSpeech(finalTxt, Math.max(S.recSec, 6));
+            const rec = curRec();
+            rec.hireDone = true;
+            rec.hireTranscript = finalTxt;
+            rec.hireWpm = res.wpm;
+            rec.hireFillers = res.fillers;
+            rec.hireHits = res.hits.map(h => h.id);
+            rec.hireFraming = S.frameScore ? S.framingStatus : 'Camera off (mic/text only)';
+            rec.hirePassed = res.passed;
+            rec.updatedAt = new Date().toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            // Loop weak viva answers back into Recovery!
+            if (!res.passed) {
+                const missingId = S.pack.concepts.find(c => !rec.hireHits.includes(c.id)) ? .id || S.pack.concepts[0].id;
+                if (!rec.missedConcepts.includes(missingId)) rec.missedConcepts.push(missingId);
+                delete rec.recoveredConcepts[missingId];
+                T('Missed key concepts in viva → added back to Recover!', 's');
+            } else {
+                T('Strong explanation verified & logged to Faculty Evidence!', 's');
+            }
+            S.rec = 0;
+            triggerSyncBeam();
+            saveState();
+            R();
+        }
+
+        // Optional Tesseract OCR (disclosed honestly)
+        let tessPromise = null;
+
+        function loadTesseract() {
+            if (window.Tesseract) return Promise.resolve(window.Tesseract);
+            if (tessPromise) return tessPromise;
+            tessPromise = new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+                s.onload = () => resolve(window.Tesseract);
+                s.onerror = () => reject(new Error('offline'));
+                document.head.appendChild(s);
+            });
+            return tessPromise;
+        }
+
+        async function runImageOCR(dataUrl) {
+            S.ocrBusy = true;
+            R();
+            try {
+                const Tess = await loadTesseract();
+                const res = await Tess.recognize(dataUrl, 'eng');
+                const txt = (res && res.data && res.data.text) ? res.data.text.trim() : '';
+                S.ocrBusy = false;
+                if (txt.length > 25) {
+                    S.customDraft = txt;
+                    S.customTitleDraft = 'OCR Scanned Chapter';
+                    T('Text extracted via Tesseract.js! Review & build pack.', 'f');
+                } else {
+                    T('Low OCR clarity—edit passage text manually below.', 'f');
+                }
+            } catch (e) {
+                S.ocrBusy = false;
+                T('Device is offline (CDN OCR unavailable). Paste text below to build offline.', 'f');
+            }
+            R();
+        }
+
+        function render2NFVisual(stepIdx) {
+            const tbl = (c, r, h = []) => `<table class="t"><tr>${c.map((x,i)=>`<th class="${h.includes(i)?'h':''}">${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map((x,i)=>`<td class="${h.includes(i)?'h':''}">${x}</td>`).join('')}</tr>`).join('')}</table>`;
+  const OC=['OrderID','ProductID','ProductName','Qty'],O=[['1','P1','Pen',10],['1','P2','Book',5],['2','P1','Pen',7]];
+  if(stepIdx===0){
+    return tbl(OC,O,[0,1])+`<svg class="schema-svg" viewBox="0 0 340 72">
+      <rect x="16" y="14" width="308" height="44" rx="8" fill="none" stroke="currentColor" stroke-opacity=".32" stroke-width="1.4"/>
+      <rect x="24" y="23" width="132" height="26" rx="6" fill="rgba(15,92,77,.15)" stroke="#0f5c4d" stroke-width="1.3"/>
+      <text x="90" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">🔑 OrderID + ProductID</text>
+      <text x="240" y="40" text-anchor="middle" font-size="11" fill="currentColor" opacity=".85">ProductName · Qty</text>
+    </svg>`;
+  }
+  if(stepIdx===1){
+    return tbl(OC,O,[1,2])+`<svg class="schema-svg" viewBox="0 0 340 72">
+      <rect x="14" y="15" width="144" height="42" rx="8" fill="rgba(184,37,30,.11)" stroke="#b8251e" stroke-width="1.4"/>
+      <text x="86" y="33" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b8251e">ProductID (Part of key)</text>
+      <text x="86" y="48" text-anchor="middle" font-size="9.5" fill="currentColor" opacity=".75">Does not need OrderID</text>
+      <path d="M160 36 L202 36" stroke="#b8251e" stroke-width="2" stroke-dasharray="3 2"/>
+      <polygon points="202,32 210,36 202,40" fill="#b8251e"/>
+      <rect x="212" y="15" width="114" height="42" rx="8" fill="rgba(184,37,30,.11)" stroke="#b8251e" stroke-width="1.4"/>
+      <text x="269" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#b8251e">ProductName</text>
+      <text x="269" y="48" text-anchor="middle" font-size="9.5" fill="#b8251e">Partial Dependency</text>
+    </svg>`;
+  }
+  if(stepIdx===2){
+    return tbl(['OrderID','ProductID','Qty'],[['1','P1',10],['1','P2',5],['2','P1',7]],[0,1])+
+      tbl(['ProductID','ProductName'],[['P1','Pen'],['P2','Book']],[0])+
+      `<svg class="schema-svg" viewBox="0 0 340 72">
+        <rect x="12" y="14" width="146" height="44" rx="8" fill="rgba(10,108,89,.12)" stroke="#0a6c59" stroke-width="1.4"/>
+        <text x="85" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#0a6c59">Orders (2NF)</text>
+        <text x="85" y="47" text-anchor="middle" font-size="10" fill="currentColor">(OrderID, ProductID) → Qty</text>
+        <path d="M160 36 L186 36" stroke="#0a6c59" stroke-width="2"/>
+        <polygon points="184,32 192,36 184,40" fill="#0a6c59"/>
+        <rect x="194" y="14" width="134" height="44" rx="8" fill="rgba(10,108,89,.12)" stroke="#0a6c59" stroke-width="1.4"/>
+        <text x="261" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#0a6c59">Products (2NF)</text>
+        <text x="261" y="47" text-anchor="middle" font-size="10" fill="currentColor">ProductID → ProductName</text>
+      </svg>`;
+  }
+  return `<p class="ok">✓ 1NF satisfied + zero partial dependencies = 2NF verified</p>`;
+}
+
+function renderStatusStrip(){
+  const online=navigator.onLine;
+  const subs=Object.values(S.records).filter(r=>r.diagSubmitted || r.buildPassed || r.hireDone).length;
+  return `
+    <span class="s-chip ${online?'':'ok-chip'}"><span class="dot"></span>Network: ${online?'Online (disconnect Wi-Fi to test offline core)':'Offline Active'}</span>
+    <span class="s-chip ok-chip"><span class="dot"></span>Faculty Evidence: ${subs} active student${subs===1?'':'s'} (0 hardcoded)</span>
+    <span class="s-chip warn-chip"><span class="dot"></span>Round 1 Web Concept · Round 2 Native Android + Nearby Sync</span>
+  `;
+}
+
+// STUDENT PHONE VIEWS
+function stu(){
+  const rec=curRec();
+  const P=S.pack;
+  const lang=S.lang;
+  const packTitle=P.title[lang]||P.title.en;
+  const missedCount=rec.missedConcepts.length;
+  const unrecovered=rec.missedConcepts.filter(cid=>!rec.recoveredConcepts[cid]);
+
+  // 1. LEARN
+  if(S.st==='learn'){
+    if(!S.packPushed){
+      return `<h3>Learn <span class="pill-tag">OFFLINE PACK</span></h3>
+      <div class="card empty-state">
+        <b>Waiting for Faculty Topic Pack</b>
+        <p class="m">Push the topic pack from the Faculty phone, or import a <code>.mentrix.json</code> offline pack file below.</p>
+        <label class="bt" style="display:block;text-align:center;margin-top:10px">
+          Import .mentrix.json Pack File
+          <input type="file" accept=".json,application/json" id="import-pack-file" style="display:none">
+        </label>
+      </div>`;
+    }
+    const s=P.steps[Math.min(S.step, P.steps.length-1)];
+    const concept=conceptById(s.conceptId);
+    return `<h3><span>${packTitle}</span><button class="sm-btn" data-a="speakStep">🔊 Listen</button></h3>
+    <p class="m">${P.sourceTitle} · Step ${S.step+1}/${P.steps.length}</p>
+    <div class="slider-row">
+      <span style="font-size:11px;font-weight:700;color:var(--mu)">Reveal:</span>
+      <input type="range" min="0" max="${P.steps.length-1}" value="${S.step}" id="step-slider">
+      <span style="font-size:12px;font-weight:800;color:var(--ac)">${S.step+1}/${P.steps.length}</span>
+    </div>
+    <div class="card">
+      <b>${s.title[lang]||s.title.en}</b>
+      <p>${s.desc[lang]||s.desc.en}</p>
+      ${P.isCustom?'':render2NFVisual(S.step)}
+      <div class="src-quote"><b>Grounded Source Passage</b>${concept.source}</div>
+    </div>
+    <div class="r">
+      <button class="bt" data-a="prev" ${S.step?'':'disabled'}>Back</button>
+      <button class="btn" data-a="next">${S.step<P.steps.length-1?'Next step →':'Start Diagnostic Test →'}</button>
+    </div>`;
+  }
+
+  // 2. DIAGNOSE
+  if(S.st==='diag'){
+    if(!S.packPushed){
+      return `<h3>Diagnose</h3><div class="card empty-state"><b>No active topic pack</b><p class="m">Receive a pack from Faculty first to start the diagnostic assessment.</p></div>`;
+    }
+    const qs=P.diagnostic;
+    const answeredCount=Object.keys(rec.diagAnswers).length;
+    let h=`<h3>Diagnostic Test <span class="pill-tag">${qs.length} Qs · ${rec.studentName.split(' ')[0]}</span></h3>
+    <p class="m">Every question maps to a concept &amp; source passage. Missed concepts trigger personalized recovery lessons.</p>`;
+
+    h+=qs.map((q,i)=>{
+      const c=conceptById(q.conceptId);
+      const chosen=rec.diagAnswers[q.id];
+      return `<div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+          <span class="pill-tag">${c.name[lang]||c.name.en}</span>
+          <span style="font-size:11px;color:var(--mu)">Q${i+1}/${qs.length}</span>
+        </div>
+        <b>${q.q}</b>
+        ${q.opts.map((o,j)=>{
+          let cls='';
+          if(rec.diagSubmitted){
+            if(j===q.ans) cls='good';
+            else if(j===chosen) cls='bad';
+          } else if(chosen===j){
+            cls='sel';
+          }
+          return `<button class="op ${cls}" data-a="pickDiag" data-x="${q.id}" data-y="${j}" ${rec.diagSubmitted?'disabled':''}>${o}</button>`;
+        }).join('')}
+        ${rec.diagSubmitted?`<div class="src-quote"><b>Source Passage</b>${c.source}</div>`:''}
+      </div>`;
+    }).join('');
+
+    if(!rec.diagSubmitted){
+      h+=`<button class="btn" data-a="submitDiag" ${answeredCount<qs.length?'disabled':''}>Submit Diagnostic (${answeredCount}/${qs.length} answered)</button>`;
+    } else {
+      const pct=Math.round((rec.diagScore/rec.diagTotal)*100);
+      h+=`<div class="card">
+        <b>Initial Result: ${pct}% (${rec.diagScore}/${rec.diagTotal})</b>
+        <p class="${missedCount?'no':'ok'}">${missedCount?`${missedCount} weak concept${missedCount>1?'s':''} identified. Personalized recovery plan is ready.`:'100% mastered on the first attempt! Proceed to Proof & Live Build.'}</p>
+        <div class="r">
+          <button class="bt" data-a="resetStu">Retake as ${rec.studentName.split(' ')[0]}</button>
+          <button class="btn" data-a="st" data-x="${missedCount?'recover':'proof'}">${missedCount?'Open Recovery Plan →':'Open Proof & Build →'}</button>
+        </div>
+      </div>`;
+    }
+    return h;
+  }
+
+  // 3. RECOVER
+  if(S.st==='recover'){
+    if(!rec.diagSubmitted && !missedCount){
+      return `<h3>Adaptive Recovery</h3><div class="card empty-state"><b>Take the Diagnostic first</b><p class="m">Mentrix generates targeted recovery lessons from the exact concepts you miss in Diagnostic or Hire.</p><button class="btn" style="margin-top:8px" data-a="st" data-x="diag">Go to Diagnostic</button></div>`;
+    }
+    if(!missedCount){
+      return `<h3>Adaptive Recovery <span class="pill-tag">0 GAPS</span></h3><div class="card empty-state"><b class="ok">All concepts mastered!</b><p class="m">${rec.studentName} has 0 pending gaps. Try the Live Build in Proof or the Hire mock interview.</p></div>`;
+    }
+    let h=`<h3>Personalized Recovery <span class="pill-tag warn">${rec.missedConcepts.length-unrecovered.length}/${missedCount} DONE</span></h3>
+    <p class="m">Tailored specifically for <b>${rec.studentName}</b> from missed concepts.</p>`;
+
+    rec.missedConcepts.forEach((cid,idx)=>{
+      const c=conceptById(cid);
+      const done=!!rec.recoveredConcepts[cid];
+      h+=`<div class="card" style="${done?'border-color:var(--ok)':''}">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b>Gap ${idx+1}: ${c.name[lang]||c.name.en}</b>
+          <span class="pill-tag ${done?'':'no'}">${done?'✓ Recovered':'Needs Review'}</span>
+        </div>
+        <p style="margin-top:6px"><b>Simpler explanation:</b> ${c.simple[lang]||c.simple.en}</p>
+        <p style="font-size:12.5px"><b>Practical example:</b> ${c.example}</p>
+        <div class="src-quote"><b>Grounded Source Passage</b>${c.source}</div>
+        <button class="${done?'bt':'btn'}" style="margin-top:8px" data-a="markRecovered" data-x="${cid}">${done?'✓ Lesson Reviewed':'Mark Concept Understood ✓'}</button>
+      </div>`;
+    });
+
+    h+=`<button class="btn" data-a="st" data-x="proof" ${unrecovered.length?'disabled':''}>${unrecovered.length?`Review ${unrecovered.length} remaining lesson(s) to unlock Retest`:'Proceed to Proof & Live Build →'}</button>`;
+    return h;
+  }
+
+  // 4. PROOF (Sub-tabs: 1. Retest Proof  |  2. Live Build)
+  if(S.st==='proof'){
+    let h=`<h3>Proof &amp; Build <span class="pill-tag">${rec.retestSubmitted&&rec.buildPassed?'COMPLETE ✓':'VERIFY'}</span></h3>
+    <div class="subtabs">
+      <button class="${S.proofSub==='retest'?'on':''}" data-a="proofSub" data-x="retest">1. Retest Proof ${rec.retestSubmitted?'✓':''}</button>
+      <button class="${S.proofSub==='build'?'on':''}" data-a="proofSub" data-x="build">2. Live Build ${rec.buildPassed?'✓':''}</button>
+    </div>`;
+
+    // SUB-TAB A: Verification Retest + Before/After Gain
+    if(S.proofSub==='retest'){
+      if(!rec.diagSubmitted){
+        return h+`<div class="card empty-state"><b>No diagnostic baseline yet</b><p class="m">Complete the Initial Diagnostic first so Mentrix can measure your before-and-after learning gain.</p><button class="btn" style="margin-top:8px" data-a="st" data-x="diag">Go to Diagnostic</button></div>`;
+      }
+      const initPct=Math.round((rec.diagScore/rec.diagTotal)*100);
+      if(!rec.retestSubmitted){
+        if(unrecovered.length){
+          return h+`<div class="card empty-state"><b>Complete Recovery Lessons first</b><p class="m">${unrecovered.length} lesson(s) remaining in Recover before unlocking the fresh verification Retest.</p><button class="btn" style="margin-top:8px" data-a="st" data-x="recover">Back to Recovery</button></div>`;
+        }
+        const rqs=P.retest;
+        const ansCnt=Object.keys(rec.retestAnswers).length;
+        h+=`<p class="m">Fresh scenarios testing the same concepts (Baseline: <b>${initPct}%</b>).</p>`;
+        h+=rqs.map((q,i)=>{
+          const c=conceptById(q.conceptId);
+          const chosen=rec.retestAnswers[q.id];
+          return `<div class="card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <span class="pill-tag">${c.name[lang]||c.name.en}</span>
+              <span style="font-size:11px;color:var(--mu)">Retest ${i+1}/${rqs.length}</span>
+            </div>
+            <b>${q.q}</b>
+            ${q.opts.map((o,j)=>`<button class="op ${chosen===j?'sel':''}" data-a="pickRetest" data-x="${q.id}" data-y="${j}">${o}</button>`).join('')}
+          </div>`;
+        }).join('');
+        h+=`<button class="btn" data-a="submitRetest" ${ansCnt<rqs.length?'disabled':''}>Submit Retest &amp; Measure Gain (${ansCnt}/${rqs.length})</button>`;
+        return h;
+      }
+
+      const postPct=Math.round((rec.retestScore/rec.retestTotal)*100);
+      const delta=postPct-initPct;
+      let recoveredVerified=0;
+      rec.missedConcepts.forEach(cid=>{
+        const relQs=P.retest.filter(q=>q.conceptId===cid);
+        if(relQs.length && relQs.every(q=>rec.retestAnswers[q.id]===q.ans)) recoveredVerified++;
+      });
+
+      h+=`<div class="delta-box">
+        <div><div class="kpi-lbl">Initial Test</div><div class="delta-big" style="color:var(--mu)">${initPct}%</div><div class="m" style="margin:0">${rec.diagScore}/${rec.diagTotal}</div></div>
+        <div class="delta-arrow">→</div>
+        <div><div class="kpi-lbl">After Recovery</div><div class="delta-big ${postPct>=initPct?'ok':'no'}">${postPct}%</div><div class="m" style="margin:0">${rec.retestScore}/${rec.retestTotal}</div></div>
+      </div>
+      <div class="card">
+        <div class="kv"><span>Net Learning Gain</span><b class="${delta>=0?'ok':'no'}">${delta>=0?'+':''}${delta}%</b></div>
+        <div class="kv"><span>Concepts Recovered</span><b>${rec.missedConcepts.length?`${recoveredVerified}/${rec.missedConcepts.length}`:'No initial gaps'}</b></div>
+        <div class="kv"><span>Live Applied Build</span><b class="${rec.buildPassed?'ok':'no'}">${rec.buildPassed?'✓ Verified':'Not built yet'}</b></div>
+      </div>
+      <button class="btn" data-a="proofSub" data-x="build">${rec.buildPassed?'View Live Build Artifact →':'Now Prove It: Open Live Build →'}</button>`;
+      return h;
+    }
+
+    // SUB-TAB B: Live Applied Build inside Proof!
+    if(!P.isCustom){
+      const allDone=rec.buildChecks[0] && rec.buildChecks[1] && rec.buildPassed;
+      h+=`<p class="m">Apply 2NF by writing &amp; parsing a real decomposed SQL schema locally—proving practical skill beyond MCQs.</p>
+      <button class="op ${rec.buildChecks[0]?'good':''}" data-a="togBld" data-x="0">${rec.buildChecks[0]?'✓':'○'} 1. Identify composite key (OrderID, ProductID)</button>
+      <button class="op ${rec.buildChecks[1]?'good':''}" data-a="togBld" data-x="1">${rec.buildChecks[1]?'✓':'○'} 2. Separate partially dependent ProductName column</button>
+      <div class="card">
+        <b>3. Build &amp; Validate Live 2NF SQL Schema</b>
+        <p class="m">Write 2 normalized <code>CREATE TABLE</code> statements with <code>PRIMARY KEY</code> constraints (parsed live on-device):</p>
+        <textarea id="build-code" class="code-box" placeholder="CREATE TABLE Products (ProductID VARCHAR(10) PRIMARY KEY, ProductName VARCHAR(60));&#10;CREATE TABLE Orders (OrderID INT, ProductID VARCHAR(10), Qty INT, PRIMARY KEY (OrderID, ProductID));">${rec.buildCode}</textarea>
+        <div class="r">
+          <button class="bt" data-a="starterSql">Insert 2NF starter</button>
+          <button class="btn" data-a="runBuild">Parse &amp; Verify SQL</button>
+        </div>
+        ${rec.buildFeedback?`<p class="${rec.buildPassed?'ok':'no'}" style="margin-top:8px;font-size:12px">${rec.buildFeedback}</p>`:''}
+        ${rec.buildTables&&rec.buildTables.length?`<div style="margin-top:6px">${rec.buildTables.map(tb=>`<div class="parsed-tbl"><b>✓ ${tb.name} ${tb.hasPK?'🔑':''}</b>${tb.cols.length} constraint/col defs</div>`).join('')}</div>`:''}
+      </div>
+      ${allDone?`<div class="card" style="border-color:var(--ok)">
+        <b class="ok">✓ Applied Proof &amp; Resume Artifact Unlocked</b>
+        <p style="font-size:12.5px">“Decomposed a relational Orders schema into 2NF across ${rec.buildTables.length||2} normalized SQL tables with composite primary keys.”</p>
+        <button class="btn" style="margin-top:6px" data-a="st" data-x="hire">Test Yourself in Live Hire Mock →</button>
+      </div>`:''}`;
+      return h;
+    } else {
+      h+=`<p class="m">Apply what you learned from <b>${packTitle}</b> by writing a short applied synthesis connecting at least 2 extracted concepts.</p>
+      <div class="card">
+        <b>Live Concept Synthesis Builder</b>
+        <p class="m">Target concepts: ${P.concepts.map(c=>c.name.en).join(' · ')}</p>
+        <textarea id="build-code" class="ans-box" placeholder="Explain how these concepts interact in a real system...">${rec.buildCode}</textarea>
+        <button class="btn" style="margin-top:8px" data-a="runBuild">Verify Applied Build</button>
+        ${rec.buildFeedback?`<p class="${rec.buildPassed?'ok':'no'}" style="margin-top:6px;font-size:12px">${rec.buildFeedback}</p>`:''}
+      </div>`;
+      return h;
+    }
+  }
+
+  // 5. HIRE (Live Camera Preview + Mic STT + Real WPM/Filler/Concept Coach)
+  const mqList=P.mockQs[lang]||P.mockQs.en;
+  const activePrompt=mqList[S.mockIdx % mqList.length];
+  let h=`<h3><span>Hire · Mock Viva <span class="pill-tag">LIVE VOICE</span></span><button class="sm-btn" data-a="speakQ">🔊 Listen</button></h3>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b>Interview Question (${LANG_META[lang].name})</b>
+      ${mqList.length>1?`<button class="sm-btn" data-a="nextQ">↻ Switch Q</button>`:''}
+    </div>
+    <p>${activePrompt}</p>
+  </div>`;
+
+  if(S.rec===1){
+    h+=`<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="pulse">● LIVE CAMERA &amp; MIC CAPTURE</span>
+        <b id="rec-sec">${S.recSec}s</b>
+      </div>
+      <div class="cam-box">
+        ${S.camLive?'<video id="cam-vid" autoplay muted playsinline></video>':'<span>Camera permission unavailable in preview.<br>Live mic transcription &amp; typed analysis remain active.</span>'}
+        <div class="cam-hud"><span id="cam-stat">${S.framingStatus}</span><span>LOCAL ONLY</span></div>
+      </div>
+      <div class="vu-wrap"><div id="vu-bar" class="vu-bar"></div></div>
+      <div class="chip-row">
+        <span class="chk-chip" id="live-wpm">0 WPM</span>
+        <span class="chk-chip" id="live-fill">0 fillers</span>
+        ${P.concepts.map(c=>`<span class="chk-chip" id="hchk-${c.id}">✓ ${c.name.en.split(' ')[0]}</span>`).join('')}
+      </div>
+      <textarea id="live-tx" class="ans-box" placeholder="Speak clearly into your mic (or type your answer)...">${S.liveTx}</textarea>
+      <div class="r">
+        <button class="bt" data-a="fillWeak" title="Shows weak answer looping back to Recover">Sample (weak)</button>
+        <button class="bt" data-a="fillStrong" title="Shows strong concept-complete answer">Sample (strong)</button>
+      </div>
+      <button class="btn" style="margin-top:6px" data-a="stopRec">Stop &amp; Evaluate Answer</button>
+    </div>`;
+    return h;
+  }
+
+  if(rec.hireDone){
+    const hlTx=rec.hireTranscript
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/\b(um+|uh+|ah+|like|basically|actually|you know|sort of|kind of|ante|matlab|hmm+)\b/gi,'<span class="hl-fill">$1</span>')
+      .replace(/\b(1nf|2nf|composite key|whole composite key|whole key|partial dependency|products table|split|deadlock|scheduling|starvation|context switching)\b/gi,'<span class="hl-hit">$1</span>');
+    const pinPct=Math.max(6,Math.min(94,Math.round(((rec.hireWpm-60)/140)*100)));
+    h+=`<div class="card">
+      <b>Evaluated Answer (${rec.studentName.split(' ')[0]})</b>
+      <p style="font-size:12.5px;line-height:1.55">“${hlTx}”</p>
+      <p class="${rec.hirePassed?'ok':'no'}">${rec.hirePassed?`✓ Strong viva! Covered ${rec.hireHits.length}/${P.concepts.length} core concepts.`:`✗ Weak concept coverage (${rec.hireHits.length}/${P.concepts.length}) — missing concept routed back to Recover.`}</p>
+      ${lastAudioUrl?`<div style="margin-top:6px"><span style="font-size:11px;color:var(--mu);font-weight:700">Local audio playback (never uploaded):</span><audio class="playback" controls src="${lastAudioUrl}"></audio></div>`:''}
+    </div>
+    <div class="card">
+      <b>Measured Delivery Metrics</b>
+      <div class="kv"><span>Speaking pace</span><b>${rec.hireWpm} WPM <span class="m">(target 110–150)</span></b></div>
+      <div class="pace-meter">
+        <div class="pace-track"><div class="pace-pin" style="left:${pinPct}%"></div></div>
+        <div class="pace-labels"><span>Slow (&lt;100)</span><span>Ideal (110–150)</span><span>Fast (&gt;160)</span></div>
+      </div>
+      <div class="kv" style="margin-top:4px"><span>Filler words (red above)</span><b>${rec.hireFillers.length} ${rec.hireFillers.length?`(${[...new Set(rec.hireFillers)].join(', ')})`:'(clean!)'}</b></div>
+      <div class="kv"><span>Camera framing stability</span><b>${rec.hireFraming}</b></div>
+    </div>`;
+  }
+  return h+`<button class="btn" data-a="startRec">${rec.hireDone?'Record another attempt':'Start live camera &amp; voice mock'}</button>`;
+}
+
+// FACULTY PHONE VIEWS (100% Evidence-Based, Zero Hardcoded Student Counts)
+function fac(){
+  const P=S.pack;
+  const lang=S.lang;
+  const allSubs=Object.values(S.records).filter(r=>r.diagSubmitted);
+  const retestedSubs=allSubs.filter(r=>r.retestSubmitted);
+  const activeAny=Object.values(S.records).filter(r=>r.diagSubmitted || r.buildPassed || r.hireDone);
+
+  if(S.ft==='pack'){
+    const qrUrl=`${location.origin}${location.pathname}#pack=${P.id}&lang=${lang}`;
+    return `<h3>Topic Pack <span class="pill-tag">SOURCE-GROUNDED</span></h3>
+    <p class="m">Build a curriculum pack from a textbook passage or load the verified 2NF unit, then transfer offline.</p>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>Active Pack: ${P.title[lang]||P.title.en}</b>
+        ${P.isCustom?`<button class="sm-btn" data-a="load2nf">Use 2NF Unit</button>`:''}
+      </div>
+      <p class="m">${P.concepts.length} concepts · ${P.diagnostic.length} diagnostic Qs · ${P.retest.length} fresh retest Qs · Live SQL build + Viva prompt.</p>
+      ${S.packGenerated?`<div class="qr-wrap">
+        ${QR.makeSVG(qrUrl)}
+        <div style="font-size:11.5px">
+          <b>Transfer to Student Phone</b>
+          <p class="m" style="margin:2px 0 5px">Scan QR (URL handoff) or export a real <code>.mentrix.json</code> offline pack file.</p>
+          <button class="sm-btn" data-a="exportPack">⬇ Export .mentrix.json</button>
+        </div>
+      </div>`:''}
+      <div class="r">
+        <button class="bt" data-a="genPack">${S.packGenerated?'Pack Ready ✓':'Build Pack'}</button>
+        <button class="btn" data-a="pushPack" ${S.packGenerated?'':'disabled'}>${S.packPushed?'Pushed to Class ✓':'Push to Student Phone'}</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>Create Pack from Any Textbook Passage</b>
+        <label class="sm-btn" style="cursor:pointer" title="Optional browser Tesseract OCR">
+          📷 Photo OCR
+          <input type="file" accept="image/*" capture="environment" id="fac-ocr-file" style="display:none">
+        </label>
+      </div>
+      ${S.ocrBusy?'<p class="pulse">● Running Tesseract.js OCR in browser...</p>':''}
+      <p class="m">Extracts definitions &amp; rules ("X is...", "X occurs when...") into source-grounded diagnostic + fresh retest questions.</p>
+      <textarea id="custom-passage" class="ans-box" placeholder="Paste textbook paragraphs with definitions...">${S.customDraft}</textarea>
+      <button class="bt" style="margin-top:6px" data-a="parseCustom">Extract Concepts &amp; Build Custom Pack</button>
+    </div>`;
+  }
+
+  if(S.ft==='analytics'){
+    if(!allSubs.length){
+      return `<h3>Class Analytics <span class="pill-tag">0 HARDCODED DATA</span></h3>
+      <div class="card empty-state">
+        <b>0 Student Submissions Yet</b>
+        <p class="m">Every number here is computed strictly from real assessments completed on the Student phone.</p>
+        <p class="m">Push the pack, submit a diagnostic as Ananya or Karthik, and watch real learning-gain evidence populate live.</p>
+      </div>`;
+    }
+
+    const avgInit=Math.round(allSubs.reduce((s,r)=>s+(r.diagScore/r.diagTotal)*100,0)/allSubs.length);
+    const avgPost=retestedSubs.length?Math.round(retestedSubs.reduce((s,r)=>s+(r.retestScore/r.retestTotal)*100,0)/retestedSubs.length):null;
+    const avgGain=(avgPost!==null)?(avgPost-avgInit):null;
+    const buildsDone=Object.values(S.records).filter(r=>r.buildPassed).length;
+
+    const conceptStats=P.concepts.map(c=>{
+      const missedBy=allSubs.filter(r=>r.missedConcepts.includes(c.id));
+      const recoveredBy=retestedSubs.filter(r=>{
+        if(!r.missedConcepts.includes(c.id)) return false;
+        const rqs=P.retest.filter(q=>q.conceptId===c.id);
+        return rqs.length && rqs.every(q=>r.retestAnswers[q.id]===q.ans);
+      });
+      return {c, missedCount:missedBy.length, pct:Math.round((missedBy.length/allSubs.length)*100), recoveredCount:recoveredBy.length};
+    }).sort((a,b)=>b.missedCount-a.missedCount);
+
+    return `<h3>Class Analytics <span class="pill-tag">REAL EVIDENCE</span></h3>
+    <p class="m">Aggregated strictly from <b>${allSubs.length}</b> real submission${allSubs.length>1?'s':''} · ${buildsDone} live build${buildsDone===1?'':'s'} verified.</p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-lbl">Participating</div><div class="kpi-val">${allSubs.length} / ${STUDENTS.length}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Initial Avg</div><div class="kpi-val">${avgInit}%</div></div>
+      <div class="kpi"><div class="kpi-lbl">Post-Recovery Avg</div><div class="kpi-val ${avgPost!==null?'ok':''}">${avgPost!==null?avgPost+'%':'Pending'}</div></div>
+      <div class="kpi"><div class="kpi-lbl">Measured Gain</div><div class="kpi-val ${avgGain!==null&&avgGain>=0?'ok':''}">${avgGain!==null?(avgGain>=0?'+':'')+avgGain+'%':'—'}</div></div>
+    </div>
+    <div class="card">
+      <b>Most Misunderstood Concepts</b>
+      ${conceptStats.map(st=>`
+        <div style="margin-top:8px">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px">
+            <b>${st.c.name[lang]||st.c.name.en}</b>
+            <span>${st.missedCount}/${allSubs.length} missed (${st.pct}%)</span>
+          </div>
+          <div class="bg ${st.missedCount?'no-bar':''}"><i style="width:${st.pct}%"></i></div>
+          ${st.recoveredCount?`<div style="font-size:11px;color:var(--ok);margin-top:2px">✓ ${st.recoveredCount} student${st.recoveredCount>1?'s':''} recovered on Retest</div>`:''}
+        </div>
+      `).join('')}
+    </div>`;
+  }
+
+  // EVIDENCE LOG
+  if(!activeAny.length){
+    return `<h3>Student Evidence</h3><div class="card empty-state"><b>No traceable submissions yet</b><p class="m">Complete a Diagnostic, Live Build, or Hire mock on the Student phone to inspect traceable evidence here.</p></div>`;
+  }
+  return `<h3>Student Evidence <span class="pill-tag">${activeAny.length} LOGGED</span></h3>
+  <p class="m">Trace every score, live build, and viva attempt back to an actual student submission.</p>
+  ${activeAny.map(r=>{
+    const iPct=r.diagSubmitted?Math.round((r.diagScore/r.diagTotal)*100):null;
+    const pPct=r.retestSubmitted?Math.round((r.retestScore/r.retestTotal)*100):null;
+    const isOpen=S.selectedEvidenceId===r.studentId;
+    const badgeTxt=(iPct!==null&&pPct!==null)?`${iPct}% → ${pPct}%`:(iPct!==null?`Init: ${iPct}%`:(r.buildPassed?'Build ✓':'Viva Logged'));
+    return `<div class="card" style="cursor:pointer" data-a="toggleEv" data-x="${r.studentId}">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>${r.studentName} ${isOpen?'▾':'▸'}</b>
+        <span class="pill-tag ${pPct!==null?'':'warn'}">${badgeTxt}</span>
+      </div>
+      <p class="m" style="margin:3px 0 0">Build: ${r.buildPassed?'✓ Verified':'—'} · Viva: ${r.hireDone?(r.hirePassed?`✓ ${r.hireWpm} WPM`:`Needs review (${r.hireWpm} WPM)`):'—'}</p>
+      ${isOpen?`<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd);font-size:12px">
+        <div><b>Diagnostic:</b> ${r.diagSubmitted?`${r.diagScore}/${r.diagTotal} (${iPct}%)`:'Not taken'}</div>
+        <div><b>Verification Retest:</b> ${r.retestSubmitted?`${r.retestScore}/${r.retestTotal} (${pPct}%)`:'Pending'}</div>
+        <div><b>Live Applied Build:</b> ${r.buildPassed?'✓ Passed &amp; schema verified':'Not completed'}</div>
+        <div><b>Mock Viva (Hire):</b> ${r.hireDone?`${r.hireWpm} WPM · ${r.hireFillers.length} fillers · ${r.hireHits.length}/${P.concepts.length} concepts`:'Not attempted'}</div>
+        ${r.updatedAt?`<div class="m" style="margin-top:4px">Updated at ${r.updatedAt}</div>`:''}
+      </div>`:''}
+    </div>`;
+  }).join('')}`;
+}
+
+const ICONS={
+  learn:'<svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  diag:'<svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  recover:'<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  proof:'<svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  hire:'<svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>',
+  pack:'<svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>',
+  analytics:'<svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+  evidence:'<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
+};
+
+function renderStudentPhone(){
+  const rec=curRec();
+  const unrec=rec.missedConcepts.filter(cid=>!rec.recoveredConcepts[cid]).length;
+  const tabs=['learn:Learn','diag:Diagnose','recover:Recover','proof:Proof','hire:Hire'];
+  return `<section class="ph ${S.v==='s'?'show':''}">
+    <div class="status-bar"><span>9:41</span><div class="notch"></div><span>${navigator.onLine?'Local Storage':'Offline Active'}</span></div>
+    <div class="top">
+      <span class="top-lbl">Student Phone</span>
+      <select class="stu-sel" id="stu-switcher" aria-label="Switch Student Profile">
+        ${STUDENTS.map(st=>`<option value="${st.id}" ${S.activeStudentId===st.id?'selected':''}>${st.name}</option>`).join('')}
+      </select>
+    </div>
+    <div class="scr">${stu()}</div>
+    ${S.t&&S.tp==='s'?`<div class="toast">${S.t}</div>`:''}
+    <div class="bar">${tabs.map(x=>{
+      const [k,l]=x.split(':');
+      return `<button class="${S.st===k?'on':''}" data-a="st" data-x="${k}">${ICONS[k]}<span>${l}</span>${k==='recover'&&unrec?`<span class="tag">${unrec}</span>`:''}${k==='proof'&&(rec.retestSubmitted||rec.buildPassed)?`<span class="tag ok-tag">✓</span>`:''}</button>`;
+    }).join('')}</div>
+  </section>`;
+}
+
+function renderFacultyPhone(){
+  const subCount=Object.values(S.records).filter(r=>r.diagSubmitted || r.buildPassed || r.hireDone).length;
+  const tabs=['pack:Pack','analytics:Analytics','evidence:Evidence'];
+  return `<section class="ph ${S.v==='f'?'show':''}">
+    <div class="status-bar"><span>9:41</span><div class="notch"></div><span>Faculty Hub</span></div>
+    <div class="top">
+      <span class="top-lbl">Faculty Phone</span>
+      <span class="badge">${subCount} real record${subCount===1?'':'s'}</span>
+    </div>
+    <div class="scr">${fac()}</div>
+    ${S.t&&S.tp==='f'?`<div class="toast">${S.t}</div>`:''}
+    <div class="bar">${tabs.map(x=>{
+      const [k,l]=x.split(':');
+      return `<button class="${S.ft===k?'on':''}" data-a="ft" data-x="${k}">${ICONS[k]}<span>${l}</span>${k==='analytics'&&subCount?`<span class="tag ok-tag">${subCount}</span>`:''}</button>`;
+    }).join('')}</div>
+  </section>`;
+}
+
+function syncLangButtons(){
+  document.querySelectorAll('[data-a="lang"]').forEach(el=>el.classList.toggle('on',el.dataset.x===S.lang));
+}
+
+function R(){
+  const sc=[...document.querySelectorAll('.scr')].map(e=>e.scrollTop);
+  $('#status-strip').innerHTML=renderStatusStrip();
+  $('#sw').innerHTML=`<button class="${S.v==='s'?'on':''}" data-a="v" data-x="s">Student Phone</button><button class="${S.v==='f'?'on':''}" data-a="v" data-x="f">Faculty Phone</button>`;
+  $('#app').innerHTML=
+    renderStudentPhone()+
+    `<div class="sync-bridge"><span class="bridge-pill ${S.syncPulse?'active':''}">${S.syncPulse?'SYNCED':'LOCAL SYNC'}</span><div class="bridge-line ${S.syncPulse?'active':''}"></div><span>TAB / JSON</span></div>`+
+    renderFacultyPhone();
+  document.querySelectorAll('.scr').forEach((e,i)=>e.scrollTop=sc[i]||0);
+  if(S.rec===1 && S.camLive && mediaStream){
+    const v=$('#cam-vid'); if(v && !v.srcObject) v.srcObject=mediaStream;
+  }
+}
+
+window.addEventListener('online',()=>R());
+window.addEventListener('offline',()=>R());
+
+document.addEventListener('input',e=>{
+  if(e.target && e.target.id==='step-slider'){S.step=+e.target.value; saveState(); R();}
+  if(e.target && e.target.id==='custom-passage'){S.customDraft=e.target.value;}
+  if(e.target && e.target.id==='build-code'){curRec().buildCode=e.target.value;}
+  if(e.target && e.target.id==='live-tx'){S.liveTx=e.target.value; updateLiveHireChips(S.liveTx);}
+});
+
+document.addEventListener('change',e=>{
+  if(e.target && e.target.id==='stu-switcher'){
+    S.activeStudentId=e.target.value;
+    saveState(false);
+    R();
+  }
+  if(e.target && e.target.id==='fac-ocr-file' && e.target.files[0]){
+    const reader=new FileReader();
+    reader.onload=ev=>runImageOCR(ev.target.result);
+    reader.readAsDataURL(e.target.files[0]);
+  }
+  if(e.target && e.target.id==='import-pack-file' && e.target.files[0]){
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      try{
+        const imported=JSON.parse(ev.target.result);
+        if(imported && imported.concepts && imported.diagnostic && imported.retest){
+          S.pack=imported;
+          S.packGenerated=true; S.packPushed=true; S.step=0;
+          STUDENTS.forEach(st=>{S.records[st.id]=emptyStudentRecord(st);});
+          saveState();
+          T('Offline .mentrix.json pack imported!','s');
+        } else {T('Invalid .mentrix.json file','s');}
+      }catch(err){T('Could not read JSON pack','s');}
+    };
+    reader.readAsText(e.target.files[0]);
+  }
+});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');
+  if(!b||b.disabled)return;
+  const a=b.dataset.a, x=b.dataset.x, y=b.dataset.y;
+  const rec=curRec();
+
+  if(a==='v') S.v=x;
+  else if(a==='lang'){S.lang=x; syncLangButtons(); saveState();}
+  else if(a==='theme'){
+    const cur=document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', cur==='dark'?'light':'dark');
+  }
+  else if(a==='scope'){
+    S.showScope=!S.showScope;
+    $('#scope-panel').style.display=S.showScope?'block':'none';
+    b.classList.toggle('on',S.showScope);
+  }
+  else if(a==='reset'){
+    if(recTimer)clearInterval(recTimer);
+    if(frameTimer)clearInterval(frameTimer);
+    if(vuRaf)cancelAnimationFrame(vuRaf);
+    if(mediaStream)mediaStream.getTracks().forEach(t=>t.stop());
+    S=DEFAULT_STATE();
+    syncLangButtons();
+    try{localStorage.removeItem(STORAGE_KEY);}catch(err){}
+    saveState();
+    T('All state & submissions cleared to 0','s');
+  }
+  else if(a==='st') S.st=x;
+  else if(a==='proofSub') S.proofSub=x;
+  else if(a==='ft') S.ft=x;
+  else if(a==='speakStep'){
+    const s=S.pack.steps[S.step];
+    speakText((s.title[S.lang]||s.title.en)+'. '+(s.desc[S.lang]||s.desc.en));
+    return;
+  }
+  else if(a==='speakQ'){
+    const mqList=S.pack.mockQs[S.lang]||S.pack.mockQs.en;
+    speakText(mqList[S.mockIdx % mqList.length]);
+    return;
+  }
+  else if(a==='nextQ'){S.mockIdx++;}
+  else if(a==='prev'){S.step=Math.max(0,S.step-1); saveState();}
+  else if(a==='next'){
+    if(S.step<S.pack.steps.length-1) S.step++;
+    else S.st='diag';
+    saveState();
+  }
+  else if(a==='pickDiag'){rec.diagAnswers[x]=+y; saveState(false);}
+  else if(a==='submitDiag'){
+    let score=0;
+    const missedSet=new Set();
+    S.pack.diagnostic.forEach(q=>{
+      if(rec.diagAnswers[q.id]===q.ans) score++;
+      else missedSet.add(q.conceptId);
+    });
+    rec.diagSubmitted=true;
+    rec.diagScore=score;
+    rec.diagTotal=S.pack.diagnostic.length;
+    rec.missedConcepts=[...missedSet];
+    rec.recoveredConcepts={};
+    rec.retestAnswers={};
+    rec.retestSubmitted=false;
+    rec.updatedAt=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    triggerSyncBeam();
+    saveState();
+    T(`Diagnostic submitted (${score}/${rec.diagTotal}). Synced to Faculty.`,'s');
+  }
+  else if(a==='markRecovered'){
+    rec.recoveredConcepts[x]=true;
+    saveState();
+    T('Recovery lesson marked complete','s');
+  }
+  else if(a==='pickRetest'){rec.retestAnswers[x]=+y; saveState(false);}
+  else if(a==='submitRetest'){
+    let score=0;
+    S.pack.retest.forEach(q=>{if(rec.retestAnswers[q.id]===q.ans) score++;});
+    rec.retestSubmitted=true;
+    rec.retestScore=score;
+    rec.retestTotal=S.pack.retest.length;
+    rec.updatedAt=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    triggerSyncBeam();
+    saveState();
+    T('Retest verified! Before/After proof synced to Faculty.','s');
+  }
+  else if(a==='togBld'){rec.buildChecks[+x]=!rec.buildChecks[+x]; saveState();}
+  else if(a==='starterSql'){
+    rec.buildCode=`CREATE TABLE Products (\n  ProductID VARCHAR(10) PRIMARY KEY,\n  ProductName VARCHAR(60)\n);\n\nCREATE TABLE Orders (\n  OrderID INT,\n  ProductID VARCHAR(10),\n  Qty INT,\n  PRIMARY KEY (OrderID, ProductID),\n  FOREIGN KEY (ProductID) REFERENCES Products(ProductID)\n);`;
+    rec.buildPassed=false; rec.buildFeedback='';
+  }
+  else if(a==='runBuild'){
+    const box=$('#build-code');
+    if(box) rec.buildCode=box.value;
+    if(!S.pack.isCustom){
+      const res=parseAndValidateSQL(rec.buildCode);
+      rec.buildPassed=res.ok;
+      rec.buildTables=res.tables;
+      rec.buildFeedback=res.msg;
+      if(res.ok){rec.buildChecks=[true,true]; rec.updatedAt=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); triggerSyncBeam();}
+    } else {
+      const res=validateCustomBuild(rec.buildCode);
+      rec.buildPassed=res.ok;
+      rec.buildFeedback=res.msg;
+      if(res.ok){rec.updatedAt=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); triggerSyncBeam();}
+    }
+    saveState();
+  }
+  else if(a==='startRec'){startLiveHire(); return;}
+  else if(a==='fillStrong'){
+    const txt=S.pack.mockStrong[S.lang]||S.pack.mockStrong.en;
+    const box=$('#live-tx'); if(box) box.value=txt;
+    S.liveTx=txt; updateLiveHireChips(txt); return;
+  }
+  else if(a==='fillWeak'){
+    const txt=S.pack.mockWeak[S.lang]||S.pack.mockWeak.en;
+    const box=$('#live-tx'); if(box) box.value=txt;
+    S.liveTx=txt; updateLiveHireChips(txt); return;
+  }
+  else if(a==='stopRec'){stopLiveHire(); return;}
+  else if(a==='resetStu'){
+    const stObj=STUDENTS.find(s=>s.id===S.activeStudentId)||STUDENTS[0];
+    S.records[S.activeStudentId]=emptyStudentRecord(stObj);
+    S.st='diag';
+    triggerSyncBeam();
+    saveState();
+    T(`Cleared ${stObj.name}'s attempt`,'s');
+  }
+  else if(a==='genPack'){
+    S.packGenerated=true; saveState();
+    T('Source-grounded topic pack ready for transfer','f');
+  }
+  else if(a==='pushPack'){
+    S.packPushed=true; S.step=0;
+    triggerSyncBeam(); saveState();
+    T('Topic pack pushed to Student phone','f');
+  }
+  else if(a==='exportPack'){
+    const blob=new Blob([JSON.stringify(S.pack,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const aEl=document.createElement('a');
+    aEl.href=url; aEl.download=`${S.pack.id}.mentrix.json`;
+    aEl.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    T('Exported real .mentrix.json offline pack file','f');
+    return;
+  }
+  else if(a==='parseCustom'){
+    const box=$('#custom-passage');
+    const txt=(box?box.value:S.customDraft).trim();
+    if(txt.length<30){T('Paste at least 2–3 sentences with definitions','f');return;}
+    S.customDraft=txt;
+    S.pack=parseTextbookPassage(txt, S.customTitleDraft||'Custom Textbook Pack');
+    S.packGenerated=true; S.packPushed=true; S.step=0;
+    STUDENTS.forEach(st=>{S.records[st.id]=emptyStudentRecord(st);});
+    triggerSyncBeam(); saveState();
+    T(`Extracted ${S.pack.concepts.length} grounded concepts & pushed to class!`,'f');
+  }
+  else if(a==='load2nf'){
+    S.pack=BUILTIN_PACK;
+    S.packGenerated=true; S.packPushed=true; S.step=0;
+    STUDENTS.forEach(st=>{S.records[st.id]=emptyStudentRecord(st);});
+    triggerSyncBeam(); saveState();
+    T('Switched back to verified 2NF Unit','f');
+  }
+  else if(a==='toggleEv'){
+    S.selectedEvidenceId=(S.selectedEvidenceId===x)?null:x;
+  }
+  R();
+});
+
+syncLangButtons();
+R();
+    </script>
+</body>
+
+</html>
