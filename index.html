@@ -2195,7 +2195,7 @@ Starvation occurs when a low-priority process never receives CPU time because hi
 
             // Loop weak viva answers back into Recovery!
             if (!res.passed) {
-                const missingId = S.pack.concepts.find(c => !rec.hireHits.includes(c.id)) ? .id || S.pack.concepts[0].id;
+                const missingId = S.pack.concepts.find(c => !rec.hireHits.includes(c.id))?.id || S.pack.concepts[0].id;
                 if (!rec.missedConcepts.includes(missingId)) rec.missedConcepts.push(missingId);
                 delete rec.recoveredConcepts[missingId];
                 T('Missed key concepts in viva → added back to Recover!', 's');
